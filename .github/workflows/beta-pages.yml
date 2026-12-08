@@ -1,0 +1,61 @@
+name: Publish Perspective Sketch Beta
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout reviewed beta snapshot
+        uses: actions/checkout@v6
+        with:
+          repository: ardacubuk22-blip/perspective-sketch
+          ref: c61dcd40b79102c7acf439687456ffe0d7fc1f07
+          path: site
+          persist-credentials: false
+      - name: Isolate beta from production
+        shell: bash
+        run: |
+          rm -rf site/.git site/.github site/CNAME site/review.html
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path('site')
+          for page in root.rglob('*.html'):
+              s = page.read_text(encoding='utf-8')
+              # No production API requests, analytics, form submissions or search indexing.
+              meta = """<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="connect-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: blob:; form-action 'none'">"""
+              import re
+              s, count = re.subn(r'<head(?:\s[^>]*)?>', lambda m: m.group(0) + meta, s, count=1, flags=re.I)
+              if count != 1:
+                  raise RuntimeError(f'Missing head: {page}')
+              if page == root / 'index.html':
+                  s = s.replace("const GC_CODE='perspective-sketch';", "const GC_CODE='';")
+                  s = s.replace("const KEY='ps-proto-v1';", "const KEY='ps-beta-proto-v1';")
+                  s = s.replace("const APP_URL='https://ardacubuk22-blip.github.io/perspective-sketch/';", "const APP_URL=location.origin+location.pathname;")
+                  s = s.replace('<title>', '<title>BETA · ', 1)
+                  s = s.replace('<body>', '<body><div style="background:#12283e;color:white;text-align:center;font:600 12px system-ui;padding:6px">BETA · Local practice only · Online services disabled</div>', 1)
+              page.write_text(s, encoding='utf-8')
+          sw = root / 'sw.js'
+          s = sw.read_text(encoding='utf-8').replace("const V='ps-v2';", "const V='ps-beta-v2';").replace("k.startsWith('ps-')", "k.startsWith('ps-beta-')")
+          sw.write_text(s, encoding='utf-8')
+          assert (root / 'index.html').is_file()
+          assert not (root / 'CNAME').exists()
+          PY
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload beta
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - name: Deploy beta
+        id: deployment
+        uses: actions/deploy-pages@v4

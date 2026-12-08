@@ -1,8 +1,12 @@
 name: Publish Perspective Sketch Beta
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/beta-pages.yml']
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -56,6 +60,18 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: site
+      - name: Verify uploaded artifact is visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          for i in $(seq 1 20); do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '[.artifacts[] | select(.name == "github-pages" and .expired == false)] | length' || true)
+            if [[ "$count" =~ ^[1-9][0-9]*$ ]]; then exit 0; fi
+            sleep 5
+          done
+          echo "::error::Uploaded Pages artifact is not visible to the deployment API"
+          exit 1
       - name: Deploy beta
         id: deployment
         uses: actions/deploy-pages@v4

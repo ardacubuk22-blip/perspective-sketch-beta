@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: ardacubuk22-blip/perspective-sketch
-          ref: d1d1bbe3d18747581670417c4edde3c84549b8fb
+          ref: fd32b240f826c4b9ab2527bfa36020e0b53c547f
           path: site
           persist-credentials: false
       - name: Isolate beta from production
@@ -49,11 +49,31 @@ jobs:
                   s = s.replace('<body>', '<body><div style="background:#12283e;color:white;text-align:center;font:600 12px system-ui;padding:6px">BETA · Local practice only · Online services disabled</div>', 1)
               page.write_text(s, encoding='utf-8')
           sw = root / 'sw.js'
-          s = sw.read_text(encoding='utf-8').replace("const V='ps-v2';", "const V='ps-beta-v39';").replace("k.startsWith('ps-')", "k.startsWith('ps-beta-')")
+          s = sw.read_text(encoding='utf-8').replace("const V='ps-v2';", "const V='ps-beta-v40';").replace("k.startsWith('ps-')", "k.startsWith('ps-beta-')")
           sw.write_text(s, encoding='utf-8')
           assert (root / 'index.html').is_file()
           assert not (root / 'CNAME').exists()
           PY
+      - name: Browser quality gate — desktop and mobile viewport
+        shell: bash
+        run: |
+          npm install --no-audit --no-fund --prefix "$RUNNER_TEMP/ps-qa" playwright@1.51.1
+          "$RUNNER_TEMP/ps-qa/node_modules/.bin/playwright" install --with-deps chromium
+          cd site
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/ps-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 15); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          NODE_PATH="$RUNNER_TEMP/ps-qa/node_modules" node tests/city-3d-smoke.cjs
+      - name: Save browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v40-visual-qa
+          path: site/qa-output/
+          if-no-files-found: warn
+      - name: Remove QA files from published site
+        run: rm -rf site/tests site/qa-output
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload beta

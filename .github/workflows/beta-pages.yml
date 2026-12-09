@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: ardacubuk22-blip/perspective-sketch
-          ref: 8c5d8e217f73a564cd2b60af4faf76337b1f1228
+          ref: 2fc0742d55908128a4804a39e6eba1205e19cd59
           path: site
           persist-credentials: false
       - name: Isolate beta from production

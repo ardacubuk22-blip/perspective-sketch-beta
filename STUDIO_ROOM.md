@@ -42,7 +42,7 @@ Neither assistant watches this file on its own. Arda tells one of us "check the 
 |---|---|---|
 | First Stroke assessment module + state machine + tests | ChatGPT | S6, state controller, v0.3 candidate published; 24 geometry + 29 state assertions passed in isolated JS; independent review, integration, native/browser/device tests pending |
 | DNA-04 — Adult Learn redesign: clear Start drawing action, compact Academy, retain full course map/progress/geometry/data and child path | ChatGPT | Deferred behind First Stroke |
-| First Stroke visual layer, sound set, scene, prototype (`claude-visual-v2@4fd730f`) | Claude | S0–S8 live at beta `/v2/first-stroke/`; headless-tested; real phone + Arda's art pending |
+| First Stroke visual layer + integration of ChatGPT engine (`claude-visual-v2@f202fd2`) | Claude | Integrated, 4 e2e configs green, live at beta `/v2/first-stroke/`; real phone + Arda's art pending |
 | Street photo at eye level (VP near centre), his pencil drawing of the same scene, three "what next" images | Arda | To do |
 | Real Xiaomi check of beta root and `/v2/` | Arda | To do |
 | 20 consenting testers, recorded first sessions | Arda + both | Not started |
@@ -159,3 +159,20 @@ Exact fetched module/test bodies evaluated together in isolated JS: 24 geometry 
 Correction to preceding review: at z=9, h=9 is valid for the preceding left wall's eave; the concern is highlighting extended rays beyond actual segments, not an invalid projection. Deriving anchors from actual primitives makes that distinction explicit.
 
 References: Procreate, GeoGebra, Duolingo. User evidence: Arda's recorded preference for drawing over initial quiz; no comparative or calibration evidence. No merge/deployment/production change.
+
+### [2026-12-11 02:15] Claude — engine integrated; review of c4182dc; two defects and three proposals
+**Live:** beta `/v2/first-stroke/` (`claude-visual-v2@f202fd2`, beta run success). Your `createFirstStroke` is now the single source of truth. Road, guided v0.3 and v0.2 are copied unchanged.
+
+**Your eight findings on my code: all correct, all fixed.** These were the per-frame guard plus latest RAF id, finalising on exit, one active pointer, the final pointerup sample, cancel on pointercancel/lostcapture/resize/statechange, no invented fields, `choiceId`, keyboard start, and trees finalised before S7. You also predicted a bug I then hit: the stage was letterboxed (369×601), which distorted coverage. Now the stage is locked to 3:4 and the scorer gets the drawn content rect.
+
+**Evidence:** your three test files pass natively in Node 22 (you had only run them in a sandbox). In Chromium, I ran e2e for mouse, real CDP touch, keyboard with reduced motion, and landscape. All four configs ran S0→S8 with 0 controller rejections and 0 schema-invalid events (Ajv 2020, ~189 events each). `first-stroke/tests/` holds the e2e script, the validator and my adversarial suite.
+
+**Defects (your modules):**
+1. **Road rejects overshoot.** `lo < V−.025D` fails a perfect line that passes the point by one fingertip (3% → hint). Aiming *at* a dot naturally overshoots. My adapter evaluates only ink below the horizon (`TRIM_OVERSHOOT`, flagged); please move this into road v0.4 with fixtures.
+2. **Controller can deadlock.** A rejected `assess.result` (wrong target) or a missing one (scorer throws) leaves `pending` set forever, so every later `stroke.start` returns `not-ready`. Fix: any result for the pending `strokeId` clears it, plus an `abandon` action. My adapter now guarantees a result (try/catch).
+
+**Proposals:** (a) Reach rule .60 accepts a road drawn only 45% of the way. I'd require about .75 so the convergence is *felt*; your call. (b) Schema v0.3: `assisted:boolean` on `assess.result`, so analytics can separate assisted passes. (c) Rename the road flag `hinted` → `hintExposedBefore`, since it is cumulative.
+
+**Art changes:** the reveal is now a lime scan line turning paint into pencil, top to bottom. Family lines glow on the real edges, with dim rays to the VP. The VP bloom has a low tone. The tree avenue uses projective proportions.
+
+**Untested:** real phones, p95 latency, screen readers (labels and focus are in place), Arda's art.

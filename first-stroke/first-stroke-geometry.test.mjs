@@ -11,7 +11,12 @@ assert.notEqual(road(left,{acceptedSides:['left']}).verdict,'pass');
 assert.equal(road(right,{acceptedSides:['left']}).verdict,'pass');
 for(const points of [[left[0]],[p(.4,.6),vp],[...left,...left.slice().reverse(),...left],[left[0],p(.43,.85),p(.12,.75),p(.47,.62),vp],[p(.5,.99),vp],[p(.1,.99),p(.65,.2)],[p(NaN,0),vp],[p(.1,.9),p(.9,.9)]]) assert.notEqual(road(points).verdict,'pass');
 for(const v of [{widthCss:375,heightCss:500},{widthCss:1000,heightCss:500}]) assert.equal(road(left,{viewport:v}).verdict,'pass');
-assert.equal(road(left.slice(0,2)).verdict,'pass');
+assert.notEqual(road(left.slice(0,2)).verdict,'pass');
+assert.equal(road([left[0],p(.4,.565)]).verdict,'pass');
+const extended=t=>Array.from({length:41},(_,i)=>p(.12+.38*i*t/40,.97-.55*i*t/40));
+for(const t of [1.05,1.14]) { assert.equal(road(extended(t)).verdict,'pass'); assert.equal(road(extended(t).reverse()).verdict,'pass'); }
+assert.notEqual(road(extended(1.3)).verdict,'pass');
+assert.notEqual(road([...left,p(.9,.4),vp]).verdict,'pass');
 assert.equal(road([p(.1,.99),p(.1,.5)]).verdict,'retry');
 const guide=[p(.1,.5),p(.9,.5)];
 const guided=points=>assessGuided({viewport:{widthCss:1000,heightCss:1000},guide,pointerType:'pen',points});

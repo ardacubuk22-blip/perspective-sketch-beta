@@ -157,20 +157,48 @@ jobs:
                   raise RuntimeError(f'Missing head: {page}')
               if page == root / 'index.html':
                   s = s.replace("const GC_CODE='perspective-sketch';", "const GC_CODE='';")
-                  s = s.replace("const KEY='ps-proto-v1';", "const KEY='ps-beta-v2-proto-v1';")
+                  # Every storage key gets the psv2- namespace so root beta and /v2/ never share progress or artwork.
+                  for a, b in [("const KEY='ps-proto-v1';", "const KEY='psv2-proto-v1';"),
+                               ("CKEY='ps-colors-v1'", "CKEY='psv2-colors-v1'"),
+                               ("TKEY='ps-talk-v1'", "TKEY='psv2-talk-v1'"),
+                               ("SBK='ps-sb-v1'", "SBK='psv2-sb-v1'"),
+                               ("S3PK='ps-s3-projects'", "S3PK='psv2-s3-projects'")]:
+                      assert a in s, a
+                      s = s.replace(a, b)
                   s = s.replace("const APP_URL='https://ardacubuk22-blip.github.io/perspective-sketch/';", "const APP_URL=location.origin+location.pathname;")
                   s = s.replace('<title>', '<title>BETA V2 · ', 1)
                   s = s.replace('<body>', '<body><div style="background:#151815;color:#C5EE55;text-align:center;font:600 12px system-ui;padding:6px">BETA V2 · Claude visual redesign · Local practice only</div>', 1)
-                  assert "ps-beta-v2-proto-v1" in s and 'visual-v2.js' in s
+                  assert "psv2-proto-v1" in s and 'visual-v2.js' in s
               page.write_text(s, encoding='utf-8')
           sw = root / 'sw.js'
-          s = sw.read_text(encoding='utf-8').replace("const V='ps-v3';", "const V='ps-beta-v2';").replace("/^ps-v[0-9]+$/.test(k)", "k.startsWith('ps-beta-v2')")
-          assert "ps-beta-v2" in s
+          # psv2- never matches the root beta cleanup (ps-beta-*) or production (ps-vN), and V2 only cleans psv2-*.
+          s = sw.read_text(encoding='utf-8').replace("const V='ps-v3';", "const V='psv2-beta-1';").replace("/^ps-v[0-9]+$/.test(k)", "k.startsWith('psv2-')")
+          assert "const V='psv2-beta-1'" in s and "k.startsWith('psv2-')" in s
           sw.write_text(s, encoding='utf-8')
           PY
           mkdir -p site/v2
           cp -a v2src/. site/v2/
           test -f site/v2/index.html && test -f site/v2/visual-v2.js && test -f site/index.html
+      - name: Regression — root beta and /v2/ stay isolated on one origin
+        shell: bash
+        run: |
+          node - <<'JS'
+          const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+          // Run each service worker's activate handler against a shared cache list; neither may delete the other's cache.
+          async function activate(file,scope,names){const deleted=[];let h={};const caches={keys:async()=>names.slice(),delete:async k=>{deleted.push(k);return true},open:async()=>({})};
+            const self={addEventListener:(t,f)=>h[t]=f,registration:{scope},clients:{claim:async()=>{}},skipWaiting:()=>{}};
+            vm.runInNewContext(fs.readFileSync(file,'utf8'),{self,caches,URL,Response,fetch:async()=>{},console,Promise,Set});
+            let p;h.activate({waitUntil:x=>p=x});await p;return deleted}
+          const cv=n=>/const V='([^']+)'/.exec(fs.readFileSync(n,'utf8'))[1];
+          const rootV=cv('site/sw.js'),v2V=cv('site/v2/sw.js');assert.notEqual(rootV,v2V);
+          (async()=>{const all=[rootV,v2V,'ps-v3','psv2-old','ps-beta-old'];
+            const d1=await activate('site/sw.js','https://x.test/b/',all),d2=await activate('site/v2/sw.js','https://x.test/b/v2/',all);
+            assert(!d1.includes(v2V),'root deletes v2 cache');assert(!d2.includes(rootV),'v2 deletes root cache');
+            assert(d2.includes('psv2-old')&&!d2.includes('ps-beta-old'));
+            const keys=f=>new Set([...fs.readFileSync(f,'utf8').matchAll(/(?:const KEY|CKEY|TKEY|SBK|S3PK)='([^']+)'/g)].map(m=>m[1]));
+            const a=keys('site/index.html'),b=keys('site/v2/index.html');assert(b.size>=5);for(const k of b)assert(!a.has(k),'shared key '+k);
+            console.log('Isolation PASS',{rootV,v2V,root:[...a],v2:[...b]})})().catch(e=>{console.error(e);process.exit(1)});
+          JS
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload beta

@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: ardacubuk22-blip/perspective-sketch
-          ref: 49d7b84355bc1a70693d42af6b32449a99b3d109
+          ref: cf3cf488afaac262bf69fc97ac0a655f9386033c
           path: site
           persist-credentials: false
       - name: Isolate beta from production
@@ -46,7 +46,7 @@ jobs:
                   s = s.replace("const KEY='ps-proto-v1';", "const KEY='ps-beta-proto-v1';")
                   s = s.replace("const APP_URL='https://ardacubuk22-blip.github.io/perspective-sketch/';", "const APP_URL=location.origin+location.pathname;")
                   s = s.replace('<title>', '<title>BETA · ', 1)
-                  s = s.replace('<body>', '<body><div style="background:#12283e;color:white;text-align:center;font:600 12px system-ui;padding:6px">BETA GP-04 · Local practice only · Online services disabled</div>', 1)
+                  s = s.replace('<body>', '<body><div style="background:#12283e;color:white;text-align:center;font:600 12px system-ui;padding:6px">BETA DNA-01 · Local practice only · Online services disabled</div>', 1)
               page.write_text(s, encoding='utf-8')
           sw = root / 'sw.js'
           s = sw.read_text(encoding='utf-8').replace("const V='ps-v3';", "const V='ps-beta-gp04';").replace("/^ps-v[0-9]+$/.test(k)", "k.startsWith('ps-beta-')")
@@ -84,6 +84,8 @@ jobs:
           node tests/art-direction-cd01.cjs
           node tests/offline-shell-gp04.cjs
           NODE_PATH="$RUNNER_TEMP/ps-qa/node_modules" node tests/offline-shell-gp04-browser.cjs
+          node tests/product-tree-dna01.cjs
+          NODE_PATH="$RUNNER_TEMP/ps-qa/node_modules" node tests/product-tree-dna01-browser.cjs
           node tests/master-plan.cjs
           node tests/game-design-gd02.cjs
           NODE_PATH="$RUNNER_TEMP/ps-qa/node_modules" node tests/game-design-gd02-browser.cjs

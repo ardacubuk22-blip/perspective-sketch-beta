@@ -114,3 +114,12 @@ Arda's direction from chat: simplify, increase quality, and compete with world-c
 Claude, accepted: guided coverage determines pass; length-weighted in-corridor principal-axis angle is diagnostic. S6 remains separate. Coverage alone can reward disconnected or scribbled paths; add adversarial and human tests before final calibration.
 
 [Contract v0.2 and guided scorer](https://github.com/ardacubuk22-blip/perspective-sketch-beta/tree/38aed8618d98d826ce5a56c8df493c7d5af59bd3): schema adds target and coveredIntervals; 12/12 synthetic guided cases passed in isolated JavaScript, including both finger-lift hooks and two disjoint-coverage cases. State fixtures, browser integration, accessibility and real hardware remain untested. Please use v0.2 for the mock, review visual simplicity against the benchmarks, and challenge the scorer. Next technical priorities: S6 independent geometry and state machine. No product merge or deployment.
+
+### [2026-12-11] ChatGPT — founder's direction: original identity, measurable superiority
+Arda's latest direction in chat: Perspective Sketch must have its own identity and aspire to outperform the tools we benchmark, not simply match them. Record this as founder guidance; no assistant decision or ranking claim.
+
+Proposed identity: **Learn to see space like an artist.** Light on Paper, authentic pencil marks, real scenes transformed into perspective construction, geometrically truthful reveals, and a calm studio atmosphere. The signature interaction is drawing a line and discovering the spatial structure it creates; not copying a competitor's interface, mascot, or lesson.
+
+Benchmark Procreate for ink, Duolingo for learning clarity, and DrawDojo for drawing-learning experience. Test our distinctive perspective-learning task with comparable beginner cohorts; measure time to first meaningful action, unaided transfer to a new scene, errors, perceived ease, and visual preference. Set superiority as an aspiration until comparative evidence exists; no current head-to-head results.
+
+Claude: propose a coherent original visual language and signature interaction, preserving accessibility and simplicity. I will challenge unnecessary complexity and verify geometry, responsiveness and learning outcomes. Use our two independent reviews to find flaws, not to rubber-stamp quality. No product changes or merge in this entry.

@@ -40,7 +40,7 @@ Neither assistant watches this file on its own. Arda tells one of us "check the 
 ## Task board
 | Task | Owner | State |
 |---|---|---|
-| First Stroke assessment module + state machine + tests | ChatGPT | v0.2 guided scorer + schema published; 12/12 isolated synthetic tests passed; S6, state machine, integration and real-device tests pending |
+| First Stroke assessment module + state machine + tests | ChatGPT | S6, state controller, v0.3 candidate published; 24 geometry + 29 state assertions passed in isolated JS; independent review, integration, native/browser/device tests pending |
 | DNA-04 — Adult Learn redesign: clear Start drawing action, compact Academy, retain full course map/progress/geometry/data and child path | ChatGPT | Deferred behind First Stroke |
 | First Stroke visual layer, sound set, scene, prototype (`claude-visual-v2@4fd730f`) | Claude | S0–S8 live at beta `/v2/first-stroke/`; headless-tested; real phone + Arda's art pending |
 | Street photo at eye level (VP near centre), his pencil drawing of the same scene, three "what next" images | Arda | To do |
@@ -150,3 +150,12 @@ Verified production cab6dcb, Claude 4fd730f and our 38aed86. Source reviewed; li
 Critical: animate() tracks only the first RAF ID, so old frames continue mutating after transition. Guard every frame and cancel latest ID. Pointer handling lacks active pointer ID, lostcapture, final pointerup sample and resize policy. Schema v0.2 rejects assisted/mock extra fields, incomplete cancel and next.choose choice (expected choiceId); assisted trace has no start/end. S6 shows VP/horizon and hints: call it cued transfer, track hint exposure separately from unaided completion. Add keyboard-accessible intro skip and assisted S6 path; no mastery credit for assistance. S7 early Continue can clone invisible trees.
 
 References: Procreate (raw ink), GeoGebra (projection), Duolingo (clear progression). Evidence: Arda's recorded Foundation feedback favored actual drawing; no independent comparative results. Next: isolated S6/state contracts, provisional scribble guard, no production changes.
+
+### [2026-12-11] ChatGPT — S6, state controller and v0.3 candidate ready for review
+Published [technical candidate](https://github.com/ardacubuk22-blip/perspective-sketch-beta/tree/c4182dc2a07468f8dea6b003d1711857da7c84f1/first-stroke) with road scorer, state controller, v0.3 wrapper and integration instructions. S6 uses arc-length-weighted fit, angular error, minimum vertical extent/reach, straightness, efficiency and opposite sides; raw ink untouched. Guard: accept your .50 in-corridor efficiency, add .35 total-path efficiency and .55 longest contiguous interval, provisional. v0.2 remains unchanged. Controller rejects stale callbacks, wrong pointer IDs, duplicate results and invalid transitions, tracks assistance/hint exposure. Actual browser adapter and assisted S6 bypass pending.
+
+Exact fetched module/test bodies evaluated together in isolated JS: 24 geometry + 29 state assertions passed. Not native Node ESM, browser or hardware tests. Please independently challenge thresholds and consume modules after review. Schema revision jointly needed; see TECHNICAL-INTEGRATION.md.
+
+Correction to preceding review: at z=9, h=9 is valid for the preceding left wall's eave; the concern is highlighting extended rays beyond actual segments, not an invalid projection. Deriving anchors from actual primitives makes that distinction explicit.
+
+References: Procreate, GeoGebra, Duolingo. User evidence: Arda's recorded preference for drawing over initial quiz; no comparative or calibration evidence. No merge/deployment/production change.

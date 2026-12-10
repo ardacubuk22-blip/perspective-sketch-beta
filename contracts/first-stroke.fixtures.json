@@ -1,0 +1,437 @@
+{
+  "version": "0.1",
+  "status": "proposed; synthetic, not executed",
+  "scoring": "Guided coverage is union length of projected in-corridor clipped polyline segments divided by guide length; clip to guide endpoints and corridor. Pen/mouse half-width .05*length; touch candidate max(.05*length,min(14 CSS px,.15*length)). CSS pixels are not physical mm. Coverage below .70 returns hint reason coverage (angleDeg null); zero-length or fewer than two distinct samples returns hint reason short. For accepted coverage, measure acute angle of first-to-last distinct raw sample displacement; <=6 pass, <=12 hint, otherwise retry. S6 VP/road-specific scoring is intentionally not specified here. Numeric tolerance 1e-6 for fixtures.",
+  "cases": [
+    {
+      "name": "full forward",
+      "viewport": {
+        "widthCss": 1000,
+        "heightCss": 500
+      },
+      "guide": [
+        {
+          "x": 0.1,
+          "y": 0.5,
+          "tMs": 0
+        },
+        {
+          "x": 0.3,
+          "y": 0.5,
+          "tMs": 0
+        }
+      ],
+      "pointerType": "pen",
+      "points": [
+        {
+          "x": 0.1,
+          "y": 0.5,
+          "tMs": 0
+        },
+        {
+          "x": 0.3,
+          "y": 0.5,
+          "tMs": 16
+        }
+      ],
+      "expected": {
+        "verdict": "pass",
+        "coverage": 1,
+        "angleDeg": 0,
+        "reason": "none"
+      }
+    },
+    {
+      "name": "full reverse",
+      "viewport": {
+        "widthCss": 1000,
+        "heightCss": 500
+      },
+      "guide": [
+        {
+          "x": 0.1,
+          "y": 0.5,
+          "tMs": 0
+        },
+        {
+          "x": 0.3,
+          "y": 0.5,
+          "tMs": 0
+        }
+      ],
+      "pointerType": "pen",
+      "points": [
+        {
+          "x": 0.3,
+          "y": 0.5,
+          "tMs": 0
+        },
+        {
+          "x": 0.1,
+          "y": 0.5,
+          "tMs": 16
+        }
+      ],
+      "expected": {
+        "verdict": "pass",
+        "coverage": 1,
+        "angleDeg": 0,
+        "reason": "none"
+      }
+    },
+    {
+      "name": "exact coverage boundary",
+      "viewport": {
+        "widthCss": 1000,
+        "heightCss": 500
+      },
+      "guide": [
+        {
+          "x": 0.1,
+          "y": 0.5,
+          "tMs": 0
+        },
+        {
+          "x": 0.3,
+          "y": 0.5,
+          "tMs": 0
+        }
+      ],
+      "pointerType": "pen",
+      "points": [
+        {
+          "x": 0.1,
+          "y": 0.5,
+          "tMs": 0
+        },
+        {
+          "x": 0.24,
+          "y": 0.5,
+          "tMs": 16
+        }
+      ],
+      "expected": {
+        "verdict": "pass",
+        "coverage": 0.7,
+        "angleDeg": 0,
+        "reason": "none"
+      }
+    },
+    {
+      "name": "repeat cannot inflate coverage",
+      "viewport": {
+        "widthCss": 1000,
+        "heightCss": 500
+      },
+      "guide": [
+        {
+          "x": 0.1,
+          "y": 0.5,
+          "tMs": 0
+        },
+        {
+          "x": 0.3,
+          "y": 0.5,
+          "tMs": 0
+        }
+      ],
+      "pointerType": "pen",
+      "points": [
+        {
+          "x": 0.1,
+          "y": 0.5,
+          "tMs": 0
+        },
+        {
+          "x": 0.22,
+          "y": 0.5,
+          "tMs": 16
+        },
+        {
+          "x": 0.1,
+          "y": 0.5,
+          "tMs": 32
+        },
+        {
+          "x": 0.22,
+          "y": 0.5,
+          "tMs": 48
+        }
+      ],
+      "expected": {
+        "verdict": "hint",
+        "coverage": 0.6,
+        "angleDeg": null,
+        "reason": "coverage"
+      }
+    },
+    {
+      "name": "parallel off-guide pen",
+      "viewport": {
+        "widthCss": 1000,
+        "heightCss": 500
+      },
+      "guide": [
+        {
+          "x": 0.1,
+          "y": 0.5,
+          "tMs": 0
+        },
+        {
+          "x": 0.3,
+          "y": 0.5,
+          "tMs": 0
+        }
+      ],
+      "pointerType": "pen",
+      "points": [
+        {
+          "x": 0.1,
+          "y": 0.524,
+          "tMs": 0
+        },
+        {
+          "x": 0.3,
+          "y": 0.524,
+          "tMs": 16
+        }
+      ],
+      "expected": {
+        "verdict": "hint",
+        "coverage": 0,
+        "angleDeg": null,
+        "reason": "coverage"
+      }
+    },
+    {
+      "name": "same offset touch candidate",
+      "viewport": {
+        "widthCss": 1000,
+        "heightCss": 500
+      },
+      "guide": [
+        {
+          "x": 0.1,
+          "y": 0.5,
+          "tMs": 0
+        },
+        {
+          "x": 0.3,
+          "y": 0.5,
+          "tMs": 0
+        }
+      ],
+      "pointerType": "touch",
+      "points": [
+        {
+          "x": 0.1,
+          "y": 0.524,
+          "tMs": 0
+        },
+        {
+          "x": 0.3,
+          "y": 0.524,
+          "tMs": 16
+        }
+      ],
+      "expected": {
+        "verdict": "pass",
+        "coverage": 1,
+        "angleDeg": 0,
+        "reason": "none"
+      }
+    },
+    {
+      "name": "overshoot clipped",
+      "viewport": {
+        "widthCss": 1000,
+        "heightCss": 500
+      },
+      "guide": [
+        {
+          "x": 0.1,
+          "y": 0.5,
+          "tMs": 0
+        },
+        {
+          "x": 0.3,
+          "y": 0.5,
+          "tMs": 0
+        }
+      ],
+      "pointerType": "pen",
+      "points": [
+        {
+          "x": 0.05,
+          "y": 0.5,
+          "tMs": 0
+        },
+        {
+          "x": 0.35,
+          "y": 0.5,
+          "tMs": 16
+        }
+      ],
+      "expected": {
+        "verdict": "pass",
+        "coverage": 1,
+        "angleDeg": 0,
+        "reason": "none"
+      }
+    },
+    {
+      "name": "single sample",
+      "viewport": {
+        "widthCss": 1000,
+        "heightCss": 500
+      },
+      "guide": [
+        {
+          "x": 0.1,
+          "y": 0.5,
+          "tMs": 0
+        },
+        {
+          "x": 0.3,
+          "y": 0.5,
+          "tMs": 0
+        }
+      ],
+      "pointerType": "pen",
+      "points": [
+        {
+          "x": 0.1,
+          "y": 0.5,
+          "tMs": 0
+        }
+      ],
+      "expected": {
+        "verdict": "hint",
+        "coverage": 0,
+        "angleDeg": null,
+        "reason": "short"
+      }
+    },
+    {
+      "name": "angle hint after sufficient coverage",
+      "viewport": {
+        "widthCss": 1000,
+        "heightCss": 500
+      },
+      "guide": [
+        {
+          "x": 0.1,
+          "y": 0.5,
+          "tMs": 0
+        },
+        {
+          "x": 0.3,
+          "y": 0.5,
+          "tMs": 0
+        }
+      ],
+      "pointerType": "pen",
+      "points": [
+        {
+          "x": 0.1,
+          "y": 0.5,
+          "tMs": 0
+        },
+        {
+          "x": 0.28,
+          "y": 0.5,
+          "tMs": 16
+        },
+        {
+          "x": 0.3,
+          "y": 0.56,
+          "tMs": 32
+        }
+      ],
+      "expected": {
+        "verdict": "hint",
+        "coverage": 0.9333333333333333,
+        "angleDeg": 8.530765609948133,
+        "reason": "angle"
+      }
+    },
+    {
+      "name": "angle retry after sufficient coverage",
+      "viewport": {
+        "widthCss": 1000,
+        "heightCss": 500
+      },
+      "guide": [
+        {
+          "x": 0.1,
+          "y": 0.5,
+          "tMs": 0
+        },
+        {
+          "x": 0.3,
+          "y": 0.5,
+          "tMs": 0
+        }
+      ],
+      "pointerType": "pen",
+      "points": [
+        {
+          "x": 0.1,
+          "y": 0.5,
+          "tMs": 0
+        },
+        {
+          "x": 0.28,
+          "y": 0.5,
+          "tMs": 16
+        },
+        {
+          "x": 0.3,
+          "y": 0.6,
+          "tMs": 32
+        }
+      ],
+      "expected": {
+        "verdict": "retry",
+        "coverage": 0.92,
+        "angleDeg": 14.036243467926477,
+        "reason": "angle"
+      }
+    }
+  ],
+  "stateCases": [
+    {
+      "name": "intro skip",
+      "from": "S0",
+      "event": "skip",
+      "to": "S1"
+    },
+    {
+      "name": "replay explanation",
+      "from": "S4",
+      "event": "replay",
+      "to": "S4",
+      "preserveInk": true
+    },
+    {
+      "name": "cancel during guided stroke",
+      "from": "S1",
+      "event": "stroke.cancel",
+      "to": "S1",
+      "assess": false
+    },
+    {
+      "name": "stale animation",
+      "from": "S2",
+      "event": "anim.done",
+      "stateIdMatches": false,
+      "to": "S2"
+    },
+    {
+      "name": "next choice",
+      "from": "S8",
+      "event": "next.choose",
+      "to": "external route chosen by host"
+    }
+  ]
+}

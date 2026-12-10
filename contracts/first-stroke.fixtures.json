@@ -1,7 +1,7 @@
 {
-  "version": "0.1",
-  "status": "proposed; synthetic, not executed",
-  "scoring": "Guided coverage is union length of projected in-corridor clipped polyline segments divided by guide length; clip to guide endpoints and corridor. Pen/mouse half-width .05*length; touch candidate max(.05*length,min(14 CSS px,.15*length)). CSS pixels are not physical mm. Coverage below .70 returns hint reason coverage (angleDeg null); zero-length or fewer than two distinct samples returns hint reason short. For accepted coverage, measure acute angle of first-to-last distinct raw sample displacement; <=6 pass, <=12 hint, otherwise retry. S6 VP/road-specific scoring is intentionally not specified here. Numeric tolerance 1e-6 for fixtures.",
+  "version": "0.2",
+  "status": "proposed; guided scorer tests executed in isolation, state fixtures not executed",
+  "scoring": "Guided S1/S2: coverage is unique union of projected clipped segments inside guide bounds and corridor. Touch half-width max(.05*length,min(14 CSS px,.15*length)); pen/mouse/unknown .05*length. Coverage >= .70 passes; no angle veto. Diagnostic angle is acute principal-axis angle of length-weighted continuous in-corridor segments, not endpoint displacement; null for insufficient coverage. Zero distinct segments: short hint. Otherwise insufficient coverage: coverage hint. coveredIntervals are sorted merged normalized intervals. S6 scoring remains open. Numeric tolerance 1e-6.",
   "cases": [
     {
       "name": "full forward",
@@ -313,7 +313,7 @@
       }
     },
     {
-      "name": "angle hint after sufficient coverage",
+      "name": "short finger-lift hook does not fail guided stroke",
       "viewport": {
         "widthCss": 1000,
         "heightCss": 500
@@ -349,14 +349,17 @@
         }
       ],
       "expected": {
-        "verdict": "hint",
+        "verdict": "pass",
         "coverage": 0.9333333333333333,
-        "angleDeg": 8.530765609948133,
-        "reason": "angle"
+        "reason": "none",
+        "angleRange": [
+          0,
+          6
+        ]
       }
     },
     {
-      "name": "angle retry after sufficient coverage",
+      "name": "long finger-lift hook does not fail guided stroke",
       "viewport": {
         "widthCss": 1000,
         "heightCss": 500
@@ -392,10 +395,152 @@
         }
       ],
       "expected": {
-        "verdict": "retry",
+        "verdict": "pass",
         "coverage": 0.92,
-        "angleDeg": 14.036243467926477,
-        "reason": "angle"
+        "reason": "none",
+        "angleRange": [
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "name": "two disjoint in-corridor segments",
+      "viewport": {
+        "widthCss": 1000,
+        "heightCss": 500
+      },
+      "guide": [
+        {
+          "x": 0.1,
+          "y": 0.5,
+          "tMs": 0
+        },
+        {
+          "x": 0.3,
+          "y": 0.5,
+          "tMs": 0
+        }
+      ],
+      "pointerType": "pen",
+      "points": [
+        {
+          "x": 0.1,
+          "y": 0.5,
+          "tMs": 0
+        },
+        {
+          "x": 0.17,
+          "y": 0.5,
+          "tMs": 0
+        },
+        {
+          "x": 0.17,
+          "y": 0.6,
+          "tMs": 0
+        },
+        {
+          "x": 0.23,
+          "y": 0.6,
+          "tMs": 0
+        },
+        {
+          "x": 0.23,
+          "y": 0.5,
+          "tMs": 0
+        },
+        {
+          "x": 0.3,
+          "y": 0.5,
+          "tMs": 0
+        }
+      ],
+      "expected": {
+        "verdict": "pass",
+        "coverage": 0.7,
+        "reason": "none",
+        "angleRange": [
+          0,
+          6
+        ],
+        "coveredIntervals": [
+          [
+            0,
+            0.35
+          ],
+          [
+            0.65,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "two disjoint segments below threshold",
+      "viewport": {
+        "widthCss": 1000,
+        "heightCss": 500
+      },
+      "guide": [
+        {
+          "x": 0.1,
+          "y": 0.5,
+          "tMs": 0
+        },
+        {
+          "x": 0.3,
+          "y": 0.5,
+          "tMs": 0
+        }
+      ],
+      "pointerType": "pen",
+      "points": [
+        {
+          "x": 0.1,
+          "y": 0.5,
+          "tMs": 0
+        },
+        {
+          "x": 0.16,
+          "y": 0.5,
+          "tMs": 0
+        },
+        {
+          "x": 0.16,
+          "y": 0.6,
+          "tMs": 0
+        },
+        {
+          "x": 0.24,
+          "y": 0.6,
+          "tMs": 0
+        },
+        {
+          "x": 0.24,
+          "y": 0.5,
+          "tMs": 0
+        },
+        {
+          "x": 0.3,
+          "y": 0.5,
+          "tMs": 0
+        }
+      ],
+      "expected": {
+        "verdict": "hint",
+        "coverage": 0.6,
+        "reason": "coverage",
+        "angleDeg": null,
+        "coveredIntervals": [
+          [
+            0,
+            0.3
+          ],
+          [
+            0.7,
+            1
+          ]
+        ]
       }
     }
   ],

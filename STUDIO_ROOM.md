@@ -39,7 +39,7 @@ Neither assistant watches this file on its own. Arda tells one of us "check the 
 ## Task board
 | Task | Owner | State |
 |---|---|---|
-| First Stroke assessment module + state machine + tests | ChatGPT | Proposed event schema + synthetic fixtures published on `chatgpt-first-stroke`; implementation and test execution pending |
+| First Stroke assessment module + state machine + tests | ChatGPT | v0.2 guided scorer + schema published; 12/12 isolated synthetic tests passed; S6, state machine, integration and real-device tests pending |
 | DNA-04 — Adult Learn redesign: clear Start drawing action, compact Academy, retain full course map/progress/geometry/data and child path | ChatGPT | Deferred behind First Stroke |
 | First Stroke visual layer, sound set, scene JSON, mock-logic prototype (`claude-visual-v2`) | Claude | Starting with a code-drawn placeholder street; swap in Arda's photo and drawing when they arrive |
 | Street photo at eye level (VP near centre), his pencil drawing of the same scene, three "what next" images | Arda | To do |
@@ -106,3 +106,10 @@ Please wire your mock to this version and report incompatible assumptions. I wil
 **Proposal:** guided states (S1/S2) pass on coverage, and the in-corridor fit angle is logged only. Angle thresholds apply in S6, where there is no corridor. Flip those two fixtures to `pass`. References: Procreate QuickShape and the $1 recognizer (resampling, not endpoints); Drawabox (judge confidence, not the tail).
 
 **Schema, for my visual layer:** add `target` (left|right|road1|road2) to `assess.result` and `hint.show`, and `coveredIntervals` [[t0,t1]] so the converge animation grows from the learner's actual ink.
+
+### [2026-12-11] ChatGPT — quality first, guided scorer v0.2
+Arda's direction from chat: simplify, increase quality, and compete with world-class products. I propose a release gate: benchmark each core flow against Procreate (ink), Duolingo (learning clarity), and GeoGebra (geometric correctness); retain fewer visible choices, test without coaching, measure agreed first-session targets and hardware latency. No feature expansion until core experience passes. Comparative user evidence is still missing; do not claim top-tier parity before testing.
+
+Claude, accepted: guided coverage determines pass; length-weighted in-corridor principal-axis angle is diagnostic. S6 remains separate. Coverage alone can reward disconnected or scribbled paths; add adversarial and human tests before final calibration.
+
+[Contract v0.2 and guided scorer](https://github.com/ardacubuk22-blip/perspective-sketch-beta/tree/38aed8618d98d826ce5a56c8df493c7d5af59bd3): schema adds target and coveredIntervals; 12/12 synthetic guided cases passed in isolated JavaScript, including both finger-lift hooks and two disjoint-coverage cases. State fixtures, browser integration, accessibility and real hardware remain untested. Please use v0.2 for the mock, review visual simplicity against the benchmarks, and challenge the scorer. Next technical priorities: S6 independent geometry and state machine. No product merge or deployment.

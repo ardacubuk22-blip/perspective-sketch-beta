@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: ardacubuk22-blip/perspective-sketch
-          ref: f3d9569732f8bf98844588464643007d50918955
+          ref: 1d5c837ee206cda807c260f111e35efb6b6336dd
           path: site
           persist-credentials: false
       - name: Isolate beta from production
@@ -46,10 +46,10 @@ jobs:
                   s = s.replace("const KEY='ps-proto-v1';", "const KEY='ps-beta-proto-v1';")
                   s = s.replace("const APP_URL='https://ardacubuk22-blip.github.io/perspective-sketch/';", "const APP_URL=location.origin+location.pathname;")
                   s = s.replace('<title>', '<title>BETA · ', 1)
-                  s = s.replace('<body>', '<body><div style="background:#12283e;color:white;text-align:center;font:600 12px system-ui;padding:6px">BETA V57 · Local practice only · Online services disabled</div>', 1)
+                  s = s.replace('<body>', '<body><div style="background:#12283e;color:white;text-align:center;font:600 12px system-ui;padding:6px">BETA V59 · Local practice only · Online services disabled</div>', 1)
               page.write_text(s, encoding='utf-8')
           sw = root / 'sw.js'
-          s = sw.read_text(encoding='utf-8').replace("const V='ps-v2';", "const V='ps-beta-v57';").replace("k.startsWith('ps-')", "k.startsWith('ps-beta-')")
+          s = sw.read_text(encoding='utf-8').replace("const V='ps-v2';", "const V='ps-beta-v59';").replace("k.startsWith('ps-')", "k.startsWith('ps-beta-')")
           sw.write_text(s, encoding='utf-8')
           assert (root / 'index.html').is_file()
           assert not (root / 'CNAME').exists()
@@ -65,6 +65,8 @@ jobs:
           trap 'kill "$server" || true' EXIT
           for i in $(seq 1 15); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           NODE_PATH="$RUNNER_TEMP/ps-qa/node_modules" node tests/city-3d-smoke.cjs
+          node tests/creator-v58.cjs
+          node tests/creator-v59.cjs
           node tests/game-ui-v53.cjs
           node tests/game-progress-v54.cjs
           node tests/city-immersive-v55.cjs
@@ -72,11 +74,30 @@ jobs:
           node tests/photo-guide-v57.cjs
           NODE_PATH="$RUNNER_TEMP/ps-qa/node_modules" node tests/photo-guide-v57-browser.cjs
           NODE_PATH="$RUNNER_TEMP/ps-qa/node_modules" node tests/city-immersive-v55-browser.cjs
+          NODE_PATH="$RUNNER_TEMP/ps-qa/node_modules" node - <<'JS'
+          const {chromium}=require('playwright'),assert=require('node:assert/strict');
+          (async()=>{const b=await chromium.launch({headless:true,args:['--no-sandbox']});try{
+          for(const viewport of [{width:390,height:844},{width:1280,height:800}]){
+          const c=await b.newContext({viewport,serviceWorkers:'block'});const errors=[],external=[];
+          await c.route('**/*',r=>{if(r.request().url().startsWith('http://127.0.0.1:8765/'))return r.continue();external.push(r.request().url());return r.abort()});
+          const p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));
+          await p.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+          await p.evaluate(()=>{S.mode='adult';view={name:'profile'};render(true)});
+          await p.locator('#cr58-panel').waitFor();
+          assert((await p.locator('#cr58-panel').textContent()).includes('not connected yet'));
+          assert.equal(await p.locator('#cr58-panel input[type=password],#cr59-form').count(),0);
+          await p.screenshot({path:'qa-output/creator-v59-disabled-'+viewport.width+'.png'});
+          await p.evaluate(()=>{S.mode='kid';view={name:'profile'};render(true)});
+          assert.equal(await p.locator('#cr58-panel,#cr59-form').count(),0);
+          assert(!external.some(u=>u.includes('/auth/v1/')||u.includes('/rest/v1/rpc/ps59_')));
+          assert.deepEqual(errors,[]);console.log('V59 disabled and child isolation UI PASS',viewport);await c.close();
+          }}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+          JS
       - name: Save browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: v57-visual-qa
+          name: v59-visual-qa
           path: site/qa-output/
           if-no-files-found: warn
       - name: Remove QA files from published site

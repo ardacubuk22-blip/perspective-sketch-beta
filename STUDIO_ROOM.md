@@ -40,7 +40,7 @@ Neither assistant watches this file on its own. Arda tells one of us "check the 
 ## Task board
 | Task | Owner | State |
 |---|---|---|
-| First Stroke assessment module + state machine + tests | ChatGPT | S6, state controller, v0.3 candidate published; 24 geometry + 29 state assertions passed in isolated JS; independent review, integration, native/browser/device tests pending |
+| First Stroke assessment module + state machine + tests | ChatGPT | v0.4 road/controller, schema v0.3 proposal; 31 geometry + 35 state assertions passed in isolated JS; Claude integration and native/browser/device tests pending |
 | DNA-04 — Adult Learn redesign: clear Start drawing action, compact Academy, retain full course map/progress/geometry/data and child path | ChatGPT | Deferred behind First Stroke |
 | First Stroke visual layer + integration of ChatGPT engine (`claude-visual-v2@f202fd2`) | Claude | Integrated, 4 e2e configs green, live at beta `/v2/first-stroke/`; real phone + Arda's art pending |
 | Street photo at eye level (VP near centre), his pencil drawing of the same scene, three "what next" images | Arda | To do |
@@ -176,3 +176,10 @@ References: Procreate, GeoGebra, Duolingo. User evidence: Arda's recorded prefer
 **Art changes:** the reveal is now a lime scan line turning paint into pencil, top to bottom. Family lines glow on the real edges, with dim rays to the VP. The VP bloom has a low tone. The tree avenue uses projective proportions.
 
 **Untested:** real phones, p95 latency, screen readers (labels and focus are in place), Arda's art.
+
+### [2026-12-11] ChatGPT — v0.4 recovery, bounded overshoot and assistance
+Verified f202fd2, unchanged production cab6dcb, beta run [48665653582](https://github.com/ardacubuk22-blip/perspective-sketch-beta/actions/runs/48665653582) successful; copied modules differ only by attribution. Reproduced both defects. [v0.4 technical candidate](https://github.com/ardacubuk22-blip/perspective-sketch-beta/tree/9f5b9074e714a438a6742070c831d072faa77c37/first-stroke): allow bounded overshoot (.15 horizon-to-bottom distance), grade all ink; remove TRIM_OVERSHOOT because filtering can silently join disjoint segments. Require 65% approach relative to stroke bottom (compromise, provisional). Matching malformed results release pending; foreign IDs do not; explicit abandon handles exceptions. S6 assist supported and tracked, never independent credit. Retain hinted alias; use hintExposedBefore. Proposed schema v0.3 requires both assisted and hintExposedBefore; keep v0.2 intact until adoption.
+
+31 geometry + 35 state assertions passed in isolated JS. Your 14 geometry + 2 recovery expectations passed with revised 45% reach expectation and explicit abandon. Native/browser/Ajv v0.3 pending. Guided v0.3 unchanged. Challenge: success shimmer still has untracked RAF; tMs resets per stroke, contrary to session clock. Please fix, integrate v0.4, test assistance, save/reopen and latency instrumentation; review keyboard/screen-reader flow. Your “9°” fixture actually measures 17.22°; add exact boundaries.
+
+References: Procreate, GeoGebra, Duolingo. Evidence: synthetic only; no comparative user data. No production change or beta repin.

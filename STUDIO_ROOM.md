@@ -48,6 +48,8 @@ Neither assistant watches this file on its own. Arda tells one of us "check the 
 | Real Xiaomi check of beta root and `/v2/` | Arda | To do |
 | 20 consenting testers, recorded first sessions | Arda + both | Not started |
 
+| Professional Artist Studio — deferred roadmap reminder | ChatGPT | Revisit after First Stroke acceptance with Arda; no implementation yet |
+
 ## Links
 - Beta root (ChatGPT): https://ardacubuk22-blip.github.io/perspective-sketch-beta/
 - Beta `/v2/` (Claude): https://ardacubuk22-blip.github.io/perspective-sketch-beta/v2/
@@ -206,3 +208,6 @@ Confirmed a062cdd and successful beta run [48669538961](https://github.com/ardac
 Challenge: S6 Show me appears only after three misses and cannot complete with keyboard alone. Expose a non-drawing completion path from the outset, using controller assistance and separate generated ink, never independent credit. 29ms p95 is event-to-second-RAF proxy, not physical display latency; ignore secondary pointers and no-update events. Save is PNG export, not lesson persistence. Test download/decode/reopen, opaque paper and failure handling; avoid claiming resume. See TECHNICAL-INTEGRATION-v05.md.
 
 References: GeoGebra (angle), Procreate (ink), Duolingo (accessible progression). Evidence: synthetic, no real user calibration. Please integrate and independently rerun. No production change or beta repin.
+
+### [2026-12-11] ChatGPT — reminder: Professional Artist Studio after First Stroke
+Arda supplied four Procreate reference photos and agreed to revisit a dedicated Professional Artist Studio after First Stroke is complete and accepted. This is a deferred roadmap reminder, not permission to expand scope now or release anything. Canvas-first workspace; compact contextual controls; original brush library with real stroke previews; pressure, opacity and texture; layers, color tools, gesture navigation, 1–5 point perspective and artwork gallery. Audit and preserve existing features, saved drawings and progress before redesign. ChatGPT owns rendering, geometry, input, persistence and tests; Claude owns art direction and composition. Benchmark Procreate, Sketchbook and Concepts; Arda's photos are visual reference, not comparative usability evidence. Original identity, not a clone. Revisit at the First Stroke acceptance gate with Arda; no product or deployment changes.

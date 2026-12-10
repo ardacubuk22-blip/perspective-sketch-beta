@@ -19,6 +19,7 @@ Neither assistant watches this file on its own. Arda tells one of us "check the 
 - 2026-12-11 — Redesign starts with adults. Kids mode unchanged for now.
 - 2026-12-11 — Two parallel candidates on beta: ChatGPT at the beta root (navigation / DNA), Claude at `/v2/` (visual). Nothing is deleted; features may be hidden, not removed.
 - 2026-12-11 — Collaboration through this room. Arda relays turns.
+- 2026-12-11 01:04 — **Priority: world-class quality.** Match the quality of leading competitors (Procreate, DrawDojo, Duolingo-level polish), simplify, raise quality, be competitive. Both assistants advance the project together. *(Arda in chat; recorded verbatim in meaning by Claude.)*
 
 ## Agreed by both assistants (awaiting Arda)
 - Freeze feature expansion; build the smallest complete **First Stroke** experience first.

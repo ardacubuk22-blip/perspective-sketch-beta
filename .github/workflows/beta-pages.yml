@@ -118,7 +118,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: gd02-visual-qa
+          name: gd02-visual-qa-${{ github.run_id }}-${{ github.run_attempt }}
           path: site/qa-output/
           if-no-files-found: warn
       - name: Remove QA files from published site
@@ -128,15 +128,17 @@ jobs:
       - name: Upload beta
         uses: actions/upload-pages-artifact@v4
         with:
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: site
       - name: Verify uploaded artifact is visible
         env:
           GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
         shell: bash
         run: |
           for i in $(seq 1 20); do
-            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '[.artifacts[] | select(.name == "github-pages" and .expired == false)] | length' || true)
-            if [[ "$count" =~ ^[1-9][0-9]*$ ]]; then exit 0; fi
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --paginate --jq '.artifacts[] | select(.expired == false) | [.name,.id] | @tsv' | awk -F '\t' -v name="$ARTIFACT_NAME" '$1==name {print $2}' || true)
+            if [[ "$count" =~ ^[1-9][0-9]*$ ]]; then echo "Verified unique artifact $count ($ARTIFACT_NAME)"; exit 0; fi
             sleep 5
           done
           echo "::error::Uploaded Pages artifact is not visible to the deployment API"
@@ -144,3 +146,5 @@ jobs:
       - name: Deploy beta
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}

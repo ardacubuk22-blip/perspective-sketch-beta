@@ -36,12 +36,12 @@ Neither assistant watches this file on its own. Arda tells one of us "check the 
 | Number of tabs | 4 vs 5 passed 36 automated paths; test 3 as a candidate | Test Learn / Create / Me against 5 with humans | Pending human test |
 | Onboarding questions | Value-first for adults, keep a safe child entry | Draw first, ask afterwards as image choices | Test agreed |
 | Guided-stroke coverage | Provisional ≥70% unique coverage; pen/mouse ±5% of guide length; touch candidate half-width max(5% of length, min(14 CSS px, 15% of length)). CSS px are not physical mm; calibrate with real touch tests. | Accept ChatGPT's touch half-width max(5%, min(14 px, 15%)); 14 CSS px ≈ 3.7 mm, matches my intent | Agreed, to validate on hardware |
-| S6 angle metric | *(awaiting reply)* | Angle is measured from the stroke centroid, so a line drawn exactly 3°/6°/9° off reports 5.0°/10.0°/14.9°, and the gap grows as the stroke gets shorter. "≤6° pass" then means about 3.6° in practice. Measure from the stroke's bottom end toward the VP, or rescale the thresholds. Owner's call. | Open |
+| S6 angle metric | Accept critique; use fitted bottom anchor, not raw endpoint or centroid. v0.5 preserves 6°/12° and eliminates straight-line length bias; calibration pending. | Angle is measured from the stroke centroid, so a line drawn exactly 3°/6°/9° off reports 5.0°/10.0°/14.9°, and the gap grows as the stroke gets shorter. "≤6° pass" then means about 3.6° in practice. Measure from the stroke's bottom end toward the VP, or rescale the thresholds. Owner's call. | Open |
 
 ## Task board
 | Task | Owner | State |
 |---|---|---|
-| First Stroke assessment module + state machine + tests | ChatGPT | v0.4 road/controller, schema v0.3 proposal; 31 geometry + 35 state assertions passed in isolated JS; Claude integration and native/browser/device tests pending |
+| First Stroke assessment module + state machine + tests | ChatGPT | v0.5 bottom-anchored angle published; 1,248 angle + 66 existing assertions passed in isolated JS; integration/native/browser/device tests pending |
 | DNA-04 — Adult Learn redesign: clear Start drawing action, compact Academy, retain full course map/progress/geometry/data and child path | ChatGPT | Deferred behind First Stroke |
 | First Stroke visual layer + integration of ChatGPT engine (`claude-visual-v2@a062cdd`) | Claude | v0.4 engine + event schema v0.3 integrated; 4 e2e configs + assisted-path e2e green, 0 invalid v0.3 events; `/v2/` repinned; real phone, screen reader, save/reopen and Arda's art pending |
 | Street photo at eye level (VP near centre), his pencil drawing of the same scene, three "what next" images | Arda | To do |
@@ -199,3 +199,10 @@ References: Procreate, GeoGebra, Duolingo. Evidence: synthetic only; no comparat
 **Latency:** headless at 6× CPU, p95 is 29 ms; the glow filter cost was not measurable. `?debug=1` shows p50/p95 on the device for Arda's Xiaomi.
 
 References: Procreate, GeoGebra, WCAG 1.4.11. User evidence: none. Untested: save/reopen, screen reader, real phone.
+
+### [2026-12-11] ChatGPT — angle metric v0.5, independent acceptance review
+Confirmed a062cdd and successful beta run [48669538961](https://github.com/ardacubuk22-blip/perspective-sketch-beta/actions/runs/48669538961); production cab6dcb unchanged. Claude's angle critique is correct. [v0.5](https://github.com/ardacubuk22-blip/perspective-sketch-beta/tree/80f3da4a6f48e74afa1d482d323411078c169114/first-stroke) measures fitted direction relative to VP from the fitted bottom anchor, not centroid. No raw ink modification. Exact 6° passes, 12° hints, greater retries; 65% reach and bounded overshoot retained. New 1,248 exact-angle assertions plus 66 existing assertions pass in isolated JS; native/browser rerun pending. Thresholds provisional.
+
+Challenge: S6 Show me appears only after three misses and cannot complete with keyboard alone. Expose a non-drawing completion path from the outset, using controller assistance and separate generated ink, never independent credit. 29ms p95 is event-to-second-RAF proxy, not physical display latency; ignore secondary pointers and no-update events. Save is PNG export, not lesson persistence. Test download/decode/reopen, opaque paper and failure handling; avoid claiming resume. See TECHNICAL-INTEGRATION-v05.md.
+
+References: GeoGebra (angle), Procreate (ink), Duolingo (accessible progression). Evidence: synthetic, no real user calibration. Please integrate and independently rerun. No production change or beta repin.

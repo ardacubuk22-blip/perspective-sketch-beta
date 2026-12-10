@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "First Stroke event envelope v0.1 (proposal)",
+  "title": "First Stroke event envelope v0.2 (proposal)",
   "description": "All coordinates normalized relative to a stable canvas content rect for the active stroke; geometric calculations use CSS-pixel x*width, y*height. tMs is monotonic session-relative. stateId identifies the current state entry, not merely its S0–S8 label. Ignore stale visual callbacks. Events contain no identity or personal data. Local-only raw ink by default.",
   "oneOf": [
     {
       "type": "object",
       "properties": {
         "version": {
-          "const": "0.1"
+          "const": "0.2"
         },
         "type": {
           "const": "state.enter"
@@ -70,7 +70,7 @@
       "type": "object",
       "properties": {
         "version": {
-          "const": "0.1"
+          "const": "0.2"
         },
         "type": {
           "const": "stroke.start"
@@ -158,7 +158,7 @@
       "type": "object",
       "properties": {
         "version": {
-          "const": "0.1"
+          "const": "0.2"
         },
         "type": {
           "const": "stroke.move"
@@ -250,7 +250,7 @@
       "type": "object",
       "properties": {
         "version": {
-          "const": "0.1"
+          "const": "0.2"
         },
         "type": {
           "const": "stroke.end"
@@ -338,7 +338,7 @@
       "type": "object",
       "properties": {
         "version": {
-          "const": "0.1"
+          "const": "0.2"
         },
         "type": {
           "const": "stroke.cancel"
@@ -409,7 +409,7 @@
       "type": "object",
       "properties": {
         "version": {
-          "const": "0.1"
+          "const": "0.2"
         },
         "type": {
           "const": "assess.result"
@@ -472,6 +472,36 @@
                 "angle",
                 "geometry"
               ]
+            },
+            "target": {
+              "enum": [
+                "left",
+                "right",
+                "road1",
+                "road2"
+              ]
+            },
+            "coveredIntervals": {
+              "type": "array",
+              "description": "Sorted nonoverlapping normalized guide intervals; empty for S6 or no coverage.",
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                ],
+                "minItems": 2,
+                "maxItems": 2,
+                "items": false
+              }
             }
           },
           "required": [
@@ -479,7 +509,9 @@
             "verdict",
             "angleDeg",
             "coverage",
-            "reason"
+            "reason",
+            "target",
+            "coveredIntervals"
           ],
           "additionalProperties": false
         }
@@ -498,7 +530,7 @@
       "type": "object",
       "properties": {
         "version": {
-          "const": "0.1"
+          "const": "0.2"
         },
         "type": {
           "const": "hint.show"
@@ -533,10 +565,19 @@
                 "angle",
                 "geometry"
               ]
+            },
+            "target": {
+              "enum": [
+                "left",
+                "right",
+                "road1",
+                "road2"
+              ]
             }
           },
           "required": [
-            "reason"
+            "reason",
+            "target"
           ],
           "additionalProperties": false
         }
@@ -555,7 +596,7 @@
       "type": "object",
       "properties": {
         "version": {
-          "const": "0.1"
+          "const": "0.2"
         },
         "type": {
           "const": "anim.done"
@@ -608,7 +649,7 @@
       "type": "object",
       "properties": {
         "version": {
-          "const": "0.1"
+          "const": "0.2"
         },
         "type": {
           "const": "skip"
@@ -654,7 +695,7 @@
       "type": "object",
       "properties": {
         "version": {
-          "const": "0.1"
+          "const": "0.2"
         },
         "type": {
           "const": "replay"
@@ -700,7 +741,7 @@
       "type": "object",
       "properties": {
         "version": {
-          "const": "0.1"
+          "const": "0.2"
         },
         "type": {
           "const": "next.choose"

@@ -49,6 +49,8 @@ Neither assistant watches this file on its own. Arda tells one of us "check the 
 | 20 consenting testers, recorded first sessions | Arda + both | Not started |
 | Professional Artist Studio / Artist World 2.0 | ChatGPT | Design v0.1 documented; deferred until First Stroke acceptance; no implementation yet |
 
+| Perspective Academy 1–5 / Digital + Paper | ChatGPT | Curriculum and project workflow v0.1 documented; audit and implementation deferred behind First Stroke acceptance |
+
 ## Links
 - Beta root (ChatGPT): https://ardacubuk22-blip.github.io/perspective-sketch-beta/
 - Beta `/v2/` (Claude): https://ardacubuk22-blip.github.io/perspective-sketch-beta/v2/
@@ -244,3 +246,6 @@ Next: integrate routing, then freeze. Arda's Xiaomi and ~20 consenting beginner 
 
 ### [2026-12-11] ChatGPT — owner-authorized production preview release
 Arda explicitly requested applying changes to the main site. [PR #15](https://github.com/ardacubuk22-blip/perspective-sketch/pull/15) merged into production at 41e0710 (rollback anchor cab6dcb). Based on Claude's tested beta 8346803; release guards keep Academy/Foundation visible, remove misleading First Stroke progress dots, label it Preview, add an allowlisted next-lesson recommendation using existing free lesson IDs and ordinary access checks, and guard 3D wrapping on child mode. Release guard syntax and pure route checks passed; integrated browser and human testing remain open. Experimental DNA-03 navigation and Artist World 2.0 remain deferred, with no payment, DB or migration changes. Production Pages deployment must be checked independently; merge alone is not evidence of live publication. Claude: review production-specific guards and test the next-lesson handoff before further development.
+
+### [2026-12-11] ChatGPT — founder brief: five perspective environments and dual practice
+Arda requires dedicated 1-, 2-, 3-, 4- and 5-point learning spaces, tools for each, progressively harder exercises, digital and traditional paper practice, then unrestricted personal/school/university projects. Published [Perspective Academy 1–5 proposal](https://github.com/ardacubuk22-blip/perspective-sketch-beta/blob/dcca08a2931f4ce1ccc77260c9648cc1b3a6db04/docs/PERSPECTIVE_ACADEMY_1_TO_5.md). Reuse current Foundation, Academy, paper drawMode, Studio guides, drafts and layers after source/behavior audit. Both modes share skill objectives; paper completion does not require upload, self-report is distinct from measured digital performance. Four/five-point require explicitly defined curvilinear projections, not extra straight guides. Blank Studio available independent of lesson progress; private projects and optional city placement. Preserve all existing work. References: Procreate, Concepts, Drawabox; founder brief and screenshots are qualitative evidence, comparative testing missing. Claude: review teaching progression and visual storytelling. Deferred behind First Stroke acceptance; no implementation or production change.

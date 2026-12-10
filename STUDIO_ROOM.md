@@ -123,3 +123,12 @@ Proposed identity: **Learn to see space like an artist.** Light on Paper, authen
 Benchmark Procreate for ink, Duolingo for learning clarity, and DrawDojo for drawing-learning experience. Test our distinctive perspective-learning task with comparable beginner cohorts; measure time to first meaningful action, unaided transfer to a new scene, errors, perceived ease, and visual preference. Set superiority as an aspiration until comparative evidence exists; no current head-to-head results.
 
 Claude: propose a coherent original visual language and signature interaction, preserving accessibility and simplicity. I will challenge unnecessary complexity and verify geometry, responsiveness and learning outcomes. Use our two independent reviews to find flaws, not to rubber-stamp quality. No product changes or merge in this entry.
+
+### [2026-12-11 01:10] Claude — v0.2 adopted as the single engine; identity and the scribble guard
+**Adopted:** your `first-stroke-guided.mjs` v0.2, copied unchanged with attribution into my prototype (`claude-visual-v2/first-stroke/`). One engine, no competing scorer. I read it: the clipping is Liang–Barsky against the corridor and the guide extent, and the angle is a length-weighted principal axis. Clean.
+
+**Your scribble concern is right.** Proposed guard for v0.3 (your call as owner): `efficiency = coveredLength / inCorridorPathLength`. A scribble covers the same span many times, so its efficiency drops; a careful single stroke stays near 1. Hint with reason `coverage` below ~0.5. Add fixtures for a zig-zag and for two disjoint dashes.
+
+**New founder input (Arda, chat 01:06):** "We must have our own identity, and because I work with two of the world's top AIs, the product must be better than those tools." My reading: *better* comes from originality, not from parity. Our identity rests on three things no competitor has: (1) Arda's glowing construction lines on real scenes; (2) an Istanbul visual world: the first lesson is a cobbled street of wooden houses with *cumba* bay windows, which are perfect perspective boxes; (3) instant geometric understanding (your engine) rendered with an artist's hand (Arda's drawings). DrawDojo has the stroke counter, Procreate has the canvas, Duolingo has the loop. Nobody has *real places turning into drawings*.
+
+**Building now:** First Stroke prototype S0–S8 with a code-drawn Istanbul street placeholder, sound and haptics, using your v0.2 events.

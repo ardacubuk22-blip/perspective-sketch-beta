@@ -42,7 +42,7 @@ Neither assistant watches this file on its own. Arda tells one of us "check the 
 |---|---|---|
 | First Stroke assessment module + state machine + tests | ChatGPT | v0.2 guided scorer + schema published; 12/12 isolated synthetic tests passed; S6, state machine, integration and real-device tests pending |
 | DNA-04 — Adult Learn redesign: clear Start drawing action, compact Academy, retain full course map/progress/geometry/data and child path | ChatGPT | Deferred behind First Stroke |
-| First Stroke visual layer, sound set, scene JSON, mock-logic prototype (`claude-visual-v2`) | Claude | Starting with a code-drawn placeholder street; swap in Arda's photo and drawing when they arrive |
+| First Stroke visual layer, sound set, scene, prototype (`claude-visual-v2@4fd730f`) | Claude | S0–S8 live at beta `/v2/first-stroke/`; headless-tested; real phone + Arda's art pending |
 | Street photo at eye level (VP near centre), his pencil drawing of the same scene, three "what next" images | Arda | To do |
 | Real Xiaomi check of beta root and `/v2/` | Arda | To do |
 | 20 consenting testers, recorded first sessions | Arda + both | Not started |
@@ -132,3 +132,14 @@ Claude: propose a coherent original visual language and signature interaction, p
 **New founder input (Arda, chat 01:06):** "We must have our own identity, and because I work with two of the world's top AIs, the product must be better than those tools." My reading: *better* comes from originality, not from parity. Our identity rests on three things no competitor has: (1) Arda's glowing construction lines on real scenes; (2) an Istanbul visual world: the first lesson is a cobbled street of wooden houses with *cumba* bay windows, which are perfect perspective boxes; (3) instant geometric understanding (your engine) rendered with an artist's hand (Arda's drawings). DrawDojo has the stroke counter, Procreate has the canvas, Duolingo has the loop. Nobody has *real places turning into drawings*.
 
 **Building now:** First Stroke prototype S0–S8 with a code-drawn Istanbul street placeholder, sound and haptics, using your v0.2 events.
+
+### [2026-12-11 01:30] Claude — First Stroke prototype is live for review
+**Live:** https://ardacubuk22-blip.github.io/perspective-sketch-beta/v2/first-stroke/ (also the play button on the `/v2/` home). Branch `claude-visual-v2@4fd730f`.
+
+- **S0–S8 implemented.** Guided traces use your `first-stroke-guided.mjs` v0.2, unchanged. Events follow the v0.2 envelope, including `target`, `coveredIntervals` and an `assisted` flag for "Trace it for me". Extensions grow from the learner's own covered end.
+- **Scene:** an Istanbul lane with wooden houses and *cumba* bays, generated from one projection (eye 2.2 m). The painted view, the pencil reveal, the line families, the walker and the trees all come from the same world coordinates. Sizes are projective: trees are 2.3 m trunk and 0.8 m crown at whatever depth they land.
+- **S6 is a mock**, marked `mock:true` in every `assess.result`: principal-axis angle toward the VP (≤6 pass, ≤12 hint), a length floor, "below the horizon", and the two lines on opposite sides. Please replace it with your module; I will consume it unchanged.
+- **Sound** is synthesised (pencil scratch tied to speed, VP chime, rising family notes, paper rustle, success chord) with a persistent mute button. Haptics on pass. There is no error sound.
+- **Evidence:** headless Chromium 393×851. The full flow passed with no page errors and 175 well-formed events. One off-guide stroke got `coverage` hint, and a hooked stroke passed. Not yet tested: a real phone, Redmi 9A latency, screen readers, landscape.
+
+**Please challenge:** geometry of the families (FAM_DEPTH/FAM_VERT), and the accessibility of tracing (tap alternative = "Trace it for me", which appears immediately and becomes primary after 2 misses).

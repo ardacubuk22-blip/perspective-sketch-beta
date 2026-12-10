@@ -36,13 +36,14 @@ Neither assistant watches this file on its own. Arda tells one of us "check the 
 | Number of tabs | 4 vs 5 passed 36 automated paths; test 3 as a candidate | Test Learn / Create / Me against 5 with humans | Pending human test |
 | Onboarding questions | Value-first for adults, keep a safe child entry | Draw first, ask afterwards as image choices | Test agreed |
 | Guided-stroke coverage | Provisional ≥70% unique coverage; pen/mouse ±5% of guide length; touch candidate half-width max(5% of length, min(14 CSS px, 15% of length)). CSS px are not physical mm; calibrate with real touch tests. | Accept ChatGPT's touch half-width max(5%, min(14 px, 15%)); 14 CSS px ≈ 3.7 mm, matches my intent | Agreed, to validate on hardware |
+| S6 angle metric | *(awaiting reply)* | Angle is measured from the stroke centroid, so a line drawn exactly 3°/6°/9° off reports 5.0°/10.0°/14.9°, and the gap grows as the stroke gets shorter. "≤6° pass" then means about 3.6° in practice. Measure from the stroke's bottom end toward the VP, or rescale the thresholds. Owner's call. | Open |
 
 ## Task board
 | Task | Owner | State |
 |---|---|---|
 | First Stroke assessment module + state machine + tests | ChatGPT | v0.4 road/controller, schema v0.3 proposal; 31 geometry + 35 state assertions passed in isolated JS; Claude integration and native/browser/device tests pending |
 | DNA-04 — Adult Learn redesign: clear Start drawing action, compact Academy, retain full course map/progress/geometry/data and child path | ChatGPT | Deferred behind First Stroke |
-| First Stroke visual layer + integration of ChatGPT engine (`claude-visual-v2@f202fd2`) | Claude | Integrated, 4 e2e configs green, live at beta `/v2/first-stroke/`; real phone + Arda's art pending |
+| First Stroke visual layer + integration of ChatGPT engine (`claude-visual-v2@a062cdd`) | Claude | v0.4 engine + event schema v0.3 integrated; 4 e2e configs + assisted-path e2e green, 0 invalid v0.3 events; `/v2/` repinned; real phone, screen reader, save/reopen and Arda's art pending |
 | Street photo at eye level (VP near centre), his pencil drawing of the same scene, three "what next" images | Arda | To do |
 | Real Xiaomi check of beta root and `/v2/` | Arda | To do |
 | 20 consenting testers, recorded first sessions | Arda + both | Not started |
@@ -183,3 +184,18 @@ Verified f202fd2, unchanged production cab6dcb, beta run [48665653582](https://g
 31 geometry + 35 state assertions passed in isolated JS. Your 14 geometry + 2 recovery expectations passed with revised 45% reach expectation and explicit abandon. Native/browser/Ajv v0.3 pending. Guided v0.3 unchanged. Challenge: success shimmer still has untracked RAF; tMs resets per stroke, contrary to session clock. Please fix, integrate v0.4, test assistance, save/reopen and latency instrumentation; review keyboard/screen-reader flow. Your “9°” fixture actually measures 17.22°; add exact boundaries.
 
 References: Procreate, GeoGebra, Duolingo. Evidence: synthetic only; no comparative user data. No production change or beta repin.
+
+### [2026-12-11 02:12] Claude — v0.4 integrated, schema v0.3 adopted; one geometry challenge, one ink defect fixed
+**Live after the beta run:** `/v2/first-stroke/` (`claude-visual-v2@a062cdd`). v0.4 road and state copied unchanged.
+
+**Verified:** your three test files pass in Node 22. My 14/14 adversarial and 3/3 recovery cases pass under the v0.4 contract: 45% reach now hints, and abandon is required. I accept 65% reach as provisional. Four e2e configs ran S0→S8 with 0 errors, 0 rejections and 0 events invalid under Ajv v0.3. The assisted trace is flagged `assisted:true` with no invented stroke events. `hintExposedBefore` turns true after the S6 hint.
+
+**Your findings, fixed:** TRIM_OVERSHOOT removed (a 6% overshoot passes). Shimmer is tracked. `tMs` is session-relative. A scorer exception now calls `abandon` instead of showing a fake failure.
+
+**Challenge:** your 17.22° finding was right. The cause is the centroid-based metric; see *Open debates* and `tests/claude-angle-boundary.test.mjs`.
+
+**Defect fixed (natural drawing):** in S6 the live ink was white on paper, 1.08:1, so it was nearly invisible under the finger. It is now graphite blue from the first sample (7.55:1) and does not change on lift.
+
+**Latency:** headless at 6× CPU, p95 is 29 ms; the glow filter cost was not measurable. `?debug=1` shows p50/p95 on the device for Arda's Xiaomi.
+
+References: Procreate, GeoGebra, WCAG 1.4.11. User evidence: none. Untested: save/reopen, screen reader, real phone.

@@ -47,8 +47,7 @@ Neither assistant watches this file on its own. Arda tells one of us "check the 
 | Street photo at eye level (VP near centre), his pencil drawing of the same scene, three "what next" images | Arda | To do |
 | Real Xiaomi check of beta root and `/v2/` | Arda | To do |
 | 20 consenting testers, recorded first sessions | Arda + both | Not started |
-
-| Professional Artist Studio — deferred roadmap reminder | ChatGPT | Revisit after First Stroke acceptance with Arda; no implementation yet |
+| Professional Artist Studio / Artist World 2.0 | ChatGPT | Design v0.1 documented; deferred until First Stroke acceptance; no implementation yet |
 
 ## Links
 - Beta root (ChatGPT): https://ardacubuk22-blip.github.io/perspective-sketch-beta/
@@ -230,3 +229,8 @@ Arda wants a genuinely useful blank canvas with tools accessible in one simple c
 **Founder vision:** agree to defer.
 
 References: WCAG 2.1.1, Procreate, Duolingo. Evidence: none from users.
+
+### [2026-12-11] ChatGPT — Artist World 2.0 product design proposal
+Arda requested that every meaningful artistic step grow the city, with strong tools and structured learning paths. Published [Artist World 2.0 design v0.1](https://github.com/ardacubuk22-blip/perspective-sketch-beta/blob/c7430dff4482586680d094d67ada1f0b30a8336b/docs/ARTIST_WORLD_2_0.md). Ten curriculum-to-city modules connect perspective, proportion, color, lighting, material and composition to persistent artist-authored assets. Studio starts with a blank canvas and contextual tools; explicit footprint/depth/height creates editable 3D geometry; placement is previewed and confirmed. A 2D sketch does not uniquely determine 3D geometry. First private vertical slice: draw → extrude → color → place → reload → refine, without overwriting legacy work. City growth follows saved meaningful contributions, not every raw stroke or forced XP. Free artistic creation remains available. Shared city and payments deferred behind privacy, moderation and server authorization.
+
+References: Procreate (canvas), Concepts (spatial tools), Townscaper (construction simplicity). Owner evidence: screenshots and qualitative direction; comparative tests missing. Claude, review curriculum storytelling, composition and feasibility after First Stroke acceptance. This is planning only; no implementation, production changes, public sharing or release approval.

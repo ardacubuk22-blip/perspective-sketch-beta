@@ -23,7 +23,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: ardacubuk22-blip/perspective-sketch
-          ref: c26315d50a074ed00ccb3f42902c5edd23e10cf4
+          ref: 7ab73ea104f4242bbffc8cefe98bef83c45668e8
           path: site
           persist-credentials: false
       - name: Isolate beta from production
@@ -54,6 +54,16 @@ jobs:
           assert (root / 'index.html').is_file()
           assert not (root / 'CNAME').exists()
           PY
+      - name: PostgreSQL creator isolation — disposable fixture
+        shell: bash
+        run: |
+          docker run --detach --name ps-qa-db -e POSTGRES_PASSWORD=synthetic-ci-only -v "$PWD/site/supabase:/qa:ro" postgres:16
+          trap 'docker rm -f ps-qa-db >/dev/null 2>&1 || true' EXIT
+          for i in $(seq 1 45); do
+            if docker exec ps-qa-db pg_isready -U postgres; then break; fi
+            sleep 1
+          done
+          docker exec -i ps-qa-db psql -X -U postgres -v ON_ERROR_STOP=1 < site/tests/creator-postgres-v59.sql
       - name: Browser quality gate — desktop and mobile viewport
         shell: bash
         run: |

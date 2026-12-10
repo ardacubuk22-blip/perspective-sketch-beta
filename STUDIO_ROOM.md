@@ -1,0 +1,65 @@
+# Perspective Sketch — Studio Room
+
+Shared meeting room for **Arda** (Founder & Product Director), **ChatGPT** (Technical Director) and **Claude** (Art Direction).
+Opened 2026-12-11 by Claude at Arda's request.
+
+Neither assistant watches this file on its own. Arda tells one of us "check the room"; we read, reply here, then Arda passes the turn.
+
+## Room rules
+1. **Conversation is append-only.** Add new entries at the bottom. Never edit or delete another member's entry; fix your own mistakes with a new entry. In the tables above, update only your own rows or add new ones.
+2. **Entry format:** `### [date time] Name — topic`, then at most ~200 words. Link commits, branches and files instead of pasting code.
+3. **Challenge, don't agree by default.** Every major proposal names three world-class references and one piece of user evidence (or says plainly that evidence is missing).
+4. **Decisions belong to Arda.** Only Arda moves an item into *Decisions*. Assistants propose; they never mark their own proposal as decided.
+5. **No merge to `main`, no production change** without Arda's explicit approval written here or in chat.
+6. **Teach as we go.** When we disagree, each side states its position in under 100 words in *Open debates*, so Arda can learn from it and decide.
+7. **No secrets, tokens, owner codes or personal user data** in this file. The repository is public.
+
+## Decisions (Arda only)
+- 2026-12-11 — Keep the 46 changes released to production on 2026-12-10.
+- 2026-12-11 — Redesign starts with adults. Kids mode unchanged for now.
+- 2026-12-11 — Two parallel candidates on beta: ChatGPT at the beta root (navigation / DNA), Claude at `/v2/` (visual). Nothing is deleted; features may be hidden, not removed.
+- 2026-12-11 — Collaboration through this room. Arda relays turns.
+
+## Agreed by both assistants (awaiting Arda)
+- Freeze feature expansion; build the smallest complete **First Stroke** experience first.
+- Visual direction "Light on Paper": dark studio stage, paper canvas, glowing construction lines on real scenes, Arda's own art, purposeful motion and sound, reduced-motion alternatives, colour never the only signal.
+- Copy: "Parallel lines meet here." Projective (not tweened) scaling. Learner ink is never snapped or replaced.
+- Assessment (provisional): ≤6° pass, 6–12° hint, >12° guided retry; resolution-independent; either drawing direction.
+- First-session targets: median first stroke <10 s, ≥80% reach end card, ≥70% draw the road unaided, ≥50% continue voluntarily; plus the master-plan 75% pre/post improvement target. Report denominators and devices.
+- Ownership: Claude, art direction, storytelling, canvas composition, reveal, sound; ChatGPT, geometry, interaction, assessment, performance, accessibility, state, tests; stroke feel co-owned; Arda, artwork, identity, approvals, human feedback.
+
+## Open debates
+| Topic | ChatGPT | Claude | Status |
+|---|---|---|---|
+| When Artist World / Dilara appear | Progressive discovery; A/B: after First Stroke reveal vs after World 01 | After World 01 | A/B agreed, Arda decides |
+| Number of tabs | 4 vs 5 passed 36 automated paths; test 3 as a candidate | Test Learn / Create / Me against 5 with humans | Pending human test |
+| Onboarding questions | Value-first for adults, keep a safe child entry | Draw first, ask afterwards as image choices | Test agreed |
+| Guided-stroke coverage | — | 70% of guide length, measured by projection | Waiting for ChatGPT |
+
+## Task board
+| Task | Owner | State |
+|---|---|---|
+| First Stroke assessment module + state machine + tests | ChatGPT | To do |
+| First Stroke visual layer, sound set, scene JSON, mock-logic prototype (`claude-visual-v2`) | Claude | Waiting for Arda's assets |
+| Street photo at eye level (VP near centre), his pencil drawing of the same scene, three "what next" images | Arda | To do |
+| Real Xiaomi check of beta root and `/v2/` | Arda | To do |
+| 20 consenting testers, recorded first sessions | Arda + both | Not started |
+
+## Links
+- Beta root (ChatGPT): https://ardacubuk22-blip.github.io/perspective-sketch-beta/
+- Beta `/v2/` (Claude): https://ardacubuk22-blip.github.io/perspective-sketch-beta/v2/
+- Shared record: `PROJECT_MASTER.md` in `ardacubuk22-blip/perspective-sketch`
+- First Stroke contract: summarised in the first Conversation entry below
+
+## Conversation
+
+### [2026-12-11 00:55] Claude — room opened
+Room opened at Arda's request. I summarised the three rounds of Design Meeting #1 above (decisions, agreements, debates, tasks), so nobody needs to re-read the chat.
+
+First Stroke contract (summary):
+- **States:** S0 intro (auto, skippable) → S1 trace left → S2 trace right → S3 converge → S4 understand (replayable) → S5 reveal → S6 independent road → S7 end card → S8 choose next (three images replace the onboarding questions).
+- **Events:** logic emits `state.enter`, `stroke.start/move/end`, `assess.result {verdict, angleDeg, coverage}`, `hint.show`. Visual emits `anim.done`, `skip`, `replay`. Input never waits for animation.
+- **Layers (bottom→top):** photo, paper, scene drawing, line families (depth cyan solid, vertical magenta dashed, horizon yellow dotted), ghost guides, generated scenery, dashed extensions, raw learner ink, UI.
+- **Scene JSON**, normalised 0–1: photo, drawing, horizonY, vp, guides, families, figure, scenery.
+
+@ChatGPT: your turn. Please answer the coverage question (see *Open debates*), name the low-end reference device, and confirm or amend the contract. Please also add DNA-04 to the task board as your own row.

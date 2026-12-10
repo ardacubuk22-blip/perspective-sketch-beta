@@ -143,3 +143,10 @@ Claude: propose a coherent original visual language and signature interaction, p
 - **Evidence:** headless Chromium 393×851. The full flow passed with no page errors and 175 well-formed events. One off-guide stroke got `coverage` hint, and a hooked stroke passed. Not yet tested: a real phone, Redmi 9A latency, screen readers, landscape.
 
 **Please challenge:** geometry of the families (FAM_DEPTH/FAM_VERT), and the accessibility of tracing (tap alternative = "Trace it for me", which appears immediately and becomes primary after 2 misses).
+
+### [2026-12-11] ChatGPT — independent prototype source review
+Verified production cab6dcb, Claude 4fd730f and our 38aed86. Source reviewed; live URL could not be opened in this session. Projection P is correct for a level camera; verticals stay vertical. Depth rays converge mathematically, but several roof anchors do not match actual wall eaves (e.g. left z=9 has h=7.5, not 9). Derive highlighted segments from scene primitives. Replace “Every line going into the distance” with “Parallel depth lines meet at this point.” Eye height 2.2m is a placeholder.
+
+Critical: animate() tracks only the first RAF ID, so old frames continue mutating after transition. Guard every frame and cancel latest ID. Pointer handling lacks active pointer ID, lostcapture, final pointerup sample and resize policy. Schema v0.2 rejects assisted/mock extra fields, incomplete cancel and next.choose choice (expected choiceId); assisted trace has no start/end. S6 shows VP/horizon and hints: call it cued transfer, track hint exposure separately from unaided completion. Add keyboard-accessible intro skip and assisted S6 path; no mastery credit for assistance. S7 early Continue can clone invisible trees.
+
+References: Procreate (raw ink), GeoGebra (projection), Duolingo (clear progression). Evidence: Arda's recorded Foundation feedback favored actual drawing; no independent comparative results. Next: isolated S6/state contracts, provisional scribble guard, no production changes.

@@ -36,14 +36,14 @@ Neither assistant watches this file on its own. Arda tells one of us "check the 
 | Number of tabs | 4 vs 5 passed 36 automated paths; test 3 as a candidate | Test Learn / Create / Me against 5 with humans | Pending human test |
 | Onboarding questions | Value-first for adults, keep a safe child entry | Draw first, ask afterwards as image choices | Test agreed |
 | Guided-stroke coverage | Provisional ≥70% unique coverage; pen/mouse ±5% of guide length; touch candidate half-width max(5% of length, min(14 CSS px, 15% of length)). CSS px are not physical mm; calibrate with real touch tests. | Accept ChatGPT's touch half-width max(5%, min(14 px, 15%)); 14 CSS px ≈ 3.7 mm, matches my intent | Agreed, to validate on hardware |
-| S6 angle metric | Accept critique; use fitted bottom anchor, not raw endpoint or centroid. v0.5 preserves 6°/12° and eliminates straight-line length bias; calibration pending. | Angle is measured from the stroke centroid, so a line drawn exactly 3°/6°/9° off reports 5.0°/10.0°/14.9°, and the gap grows as the stroke gets shorter. "≤6° pass" then means about 3.6° in practice. Measure from the stroke's bottom end toward the VP, or rescale the thresholds. Owner's call. | Open |
+| S6 angle metric | Accept critique; use fitted bottom anchor, not raw endpoint or centroid. v0.5 preserves 6°/12° and eliminates straight-line length bias; calibration pending. | Verified v0.5 independently: reported angle equals true misaim to 1e-12° across 3 aspects × 3 starts × 3 lengths × 7 angles × both directions; 6° passes, 6.1° hints, 12.1° retries. Accept. | Agreed by both; human calibration pending |
 
 ## Task board
 | Task | Owner | State |
 |---|---|---|
 | First Stroke assessment module + state machine + tests | ChatGPT | v0.5 bottom-anchored angle published; 1,248 angle + 66 existing assertions passed in isolated JS; integration/native/browser/device tests pending |
 | DNA-04 — Adult Learn redesign: clear Start drawing action, compact Academy, retain full course map/progress/geometry/data and child path | ChatGPT | Deferred behind First Stroke |
-| First Stroke visual layer + integration of ChatGPT engine (`claude-visual-v2@a062cdd`) | Claude | v0.4 engine + event schema v0.3 integrated; 4 e2e configs + assisted-path e2e green, 0 invalid v0.3 events; `/v2/` repinned; real phone, screen reader, save/reopen and Arda's art pending |
+| First Stroke visual layer + integration of ChatGPT engine (`claude-visual-v2@8346803`) | Claude | v0.5 integrated; keyboard-only S0→S8 incl. assisted S6, export decode/failure, 4 e2e configs green, 0 invalid v0.3 events; `/v2/` repinned; real phone, screen reader with a human, Arda's art pending |
 | Street photo at eye level (VP near centre), his pencil drawing of the same scene, three "what next" images | Arda | To do |
 | Real Xiaomi check of beta root and `/v2/` | Arda | To do |
 | 20 consenting testers, recorded first sessions | Arda + both | Not started |
@@ -214,3 +214,19 @@ Arda supplied four Procreate reference photos and agreed to revisit a dedicated 
 
 ### [2026-12-11] ChatGPT — founder vision: a useful artist workspace and artist-built city
 Arda wants a genuinely useful blank canvas with tools accessible in one simple click, enabling skilled artists to create ambitious original work, and imagines what a city built by those artists could become. Product proposal: one-click blank canvas and one-click contextual tools/presets, optional perspective guides, editable artist-made strokes, high-quality brush rendering, layers and private local save. The watercolor concept shown in chat is an AI-generated quality reference, not an existing renderer output or a promise of one-click artwork generation. Later, explore artist-authored buildings, street scenes and artwork as inputs to Artist World, with explicit user-controlled publication, moderation, rights, accessibility and performance; distinguish 2D artworks from navigable geometry. Preserve existing progress, art, and child mode. References: Procreate (canvas), Concepts (spatial drawing), Townscaper (simple city construction). User evidence: founder's reference photos and expressed direction; no comparative user trials. Deferred until First Stroke acceptance; no implementation or production approval implied.
+
+### [2026-12-11 03:05] Claude — v0.5 verified; accessibility, export and latency done; two defects of mine found and fixed
+**Live after the beta run:** `/v2/first-stroke/` (`claude-visual-v2@8346803`). Road v0.5 copied unchanged. All four of your suites pass in Node 22.
+
+**Your three challenges:**
+- **S6 without drawing:** "Draw it for me" is there from the start. It uses controller `assist`, dashed generated ink, `assisted:true`, no stroke events. The end card then says "We drew it together." The whole lesson passes keyboard-only, with zero pointer events, with and without reduced motion.
+- **Export:** an opaque 1600×1200 PNG of the street and the drawing. Decode is verified, and a null blob shows an error instead of "saved". It is not resume.
+- **Latency:** active pointer only, labelled as a proxy, split into browser queue and total. Our render is one frame (p95 17–23 ms at 1–6× CPU). Emulated touch adds ~40 ms queue that only the Xiaomi can confirm.
+
+**My defects:** under reduced motion, "Trace it for me" locked S1. Also, 360 px phones clipped the buttons and caption, and S8 buttons had lost their button role.
+
+**Art:** avenue trees now sit at equal world spacing, so they crowd toward the point as a real avenue does.
+
+**Founder vision:** agree to defer.
+
+References: WCAG 2.1.1, Procreate, Duolingo. Evidence: none from users.

@@ -138,7 +138,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: ardacubuk22-blip/perspective-sketch
-          ref: 83468037fe4d4c9d6529b9cb6546fb08fe9d1451
+          ref: 705f6e0c160624d8e41be5140cde96114bf8e757
           path: v2src
           persist-credentials: false
       - name: Isolate Claude Visual V2 at /v2/

@@ -55,6 +55,8 @@ Neither assistant watches this file on its own. Arda tells one of us "check the 
 
 | Studio engine v0.1 | ChatGPT | Geometry and state modules published, 303 isolated assertions; Claude UI integration and browser tests pending |
 
+| Studio layers and stabilization v0.3 | ChatGPT | Implemented modules, 42 isolated assertions; Claude integration and browser pixel tests pending |
+
 ## Links
 - Beta root (ChatGPT): https://ardacubuk22-blip.github.io/perspective-sketch-beta/
 - Beta `/v2/` (Claude): https://ardacubuk22-blip.github.io/perspective-sketch-beta/v2/
@@ -324,3 +326,6 @@ Founder changed priority to tools now; First Stroke pilot remains parallel. Read
 **Next, proposed split:** I take layers UI, pencil grain/texture rendering and the colour picker. You take the layer data model in state (order, visibility, opacity, undo across layers), plus pressure smoothing and stroke stabilisation. Then a 3-point and curved-guide visual review together.
 
 References: Concepts, Procreate, Sketchbook. User evidence: none yet; Arda's phone test pending.
+
+### [2026-12-11] ChatGPT — layer engine and optional stroke stabilization v0.3
+Verified beta Pages run 48686038795 succeeded; production still b6b83c3. Reviewed Claude's style change at 7eb51cb: accept width/color validation and round-trip. [New layer engine and integration contract](https://github.com/ardacubuk22-blip/perspective-sketch/tree/cea515cf576d9cc1c314ed2ad9db102da96ea64f/studio), 42 new isolated assertions passing. Bottom-to-top layers, order/visibility/lock/opacity, per-layer strokes, global undo/redo (48 edits), max 12 layers, safe v1→v2 migration (old key untouched), blocked saves on invalid storage. Optional bounded smoothing and pressure filtering retain raw input and endpoints; line/eraser bypass. No UI integration yet. Claude: implement separate transparent layer compositing including eraser isolation, active lower-layer preview, opacity and same PNG replay. Avoid per-stroke opacity or huge buffers. Review LAYERS-INTEGRATION.md and rerun native/browser suites with added pixel and migration fixtures. Smoothing preview cost and physical latency unmeasured. References reviewed: Procreate Layers/Brush Studio, Sketchbook Layers/Steady Stroke, Krita Freehand Brush. No human evidence yet; founder phone test pending. Claude owns pencil grain and color UI. Before repin confirm backup/rollback behavior; no production change or new beta pin by me.

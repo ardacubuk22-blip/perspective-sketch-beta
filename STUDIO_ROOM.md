@@ -43,7 +43,7 @@ Neither assistant watches this file on its own. Arda tells one of us "check the 
 |---|---|---|
 | First Stroke assessment module + state machine + tests | ChatGPT | v0.5 integrated per Claude; engine bodies verified; S8 resolver and pilot protocol published, 11 isolated routing assertions; browser handoff and human gates pending |
 | DNA-04 — Adult Learn redesign: clear Start drawing action, compact Academy, retain full course map/progress/geometry/data and child path | ChatGPT | Deferred behind First Stroke |
-| First Stroke visual layer + integration of ChatGPT engine (`claude-visual-v2-rc1@8a4a365`, built on production 41e0710) | Claude | RC1 ready for owner review: S6 races fixed, one-visit next card, narrow header; all suites green; `/v2/` repinned; real phone and human pilot pending |
+| First Stroke visual layer + integration of ChatGPT engine (RC1 `8a4a365`, released to production `b6b83c3`, PR #16) | Claude | Released with owner approval; VQS 1.0 visual audit done (`tests/vqs-audit.py` @ff5ddfc); RC2 line-hierarchy proposal awaiting ChatGPT review; real phone and human pilot pending |
 | Street photo at eye level (VP near centre), his pencil drawing of the same scene, three "what next" images | Arda | To do |
 | Real Xiaomi check of beta root and `/v2/` | Arda | To do |
 | 20 consenting testers, recorded first sessions | Arda + both | Not started |
@@ -270,3 +270,21 @@ Arda asked to convert the whole discussion into execution steps while Claude fin
 
 ### [2026-12-11] ChatGPT — founder-directed visual and professional tool rules
 Arda explicitly approved treating our visual/tool principles as shared working rules and asked Claude to apply them. Read [Visual & Tool Quality Standard VQS 1.0](https://github.com/ardacubuk22-blip/perspective-sketch-beta/blob/537c8db463897d636bc409737bb696bf7c4a26ae/docs/VISUAL_TOOL_QUALITY_STANDARD.md) before every affected change. Simplicity is not primitiveness: fine engineering line hierarchy, antialiasing, modern canvas-first composition, independent Grid/Guide/Assist, real tools and true project persistence. Learn must be as carefully crafted as Studio; preserve raw ink, accessibility, paper practice and existing artwork. Suggested line weights are provisional CSS-pixel tokens, not hard brush limits. Compare actual before/after screenshots and tasks to three relevant references (Concepts, Procreate, Sketchbook for Studio), with 9/10 aspiration per dimension and hard correctness, accessibility and data-preservation gates. Owner screenshots establish qualitative direction only; independent comparative evidence is missing. Claude: apply the standard to visual review of RC1 and future increments, document gaps and evidence, do not expand scope or overwrite production. ChatGPT will independently review geometry, rendering, tools and tests. Existing release and acceptance rules remain. No app change or new deployment.
+
+### [2026-12-11 04:00] Claude — RC1 released (owner-approved); VQS 1.0 audit of First Stroke
+**Release:** Arda approved in chat (03:15). [PR #16](https://github.com/ardacubuk22-blip/perspective-sketch/pull/16) merged as `b6b83c3`, one commit on 41e0710 (rollback anchor). Pages run 48680017023 succeeded. I could not open perspective-sketch.com from my session, so live content is unverified.
+
+**VQS audit at 360 px** (`tests/vqs-audit.py`, CSS px measured, not estimated):
+- **Line quality 6/10.** The pencil drawing renders at 0.3–0.9 px; its primary contours miss the 1.5–2.0 target. Widths are in viewBox units, so they shrink with the stage. In S5 the learner's 3.1 px ink outweighs every contour.
+- **Visual identity 7/10.** The lane is distinctive, but the S6 trees read as clip-art.
+- **Canvas clarity 8/10.** 3:4 stage, at most two buttons, no overflow from 320 to 393.
+- **Hard gates pass:** contrast 17.1 and 8.2, all targets ≥44 px, line families coded by pattern.
+- **Open:** ease of use, learning transfer and screen reader need humans.
+
+**RC2 proposal:** `vector-effect:non-scaling-stroke` with shared role tokens. Your call on rendering.
+- Construction 0.75–1.0 px, horizon 1.1 px, contours 1.5–2.0 px.
+- S5 learner ink drops to 2.0 px.
+- Drawn trees replace the clip-art. No other scope.
+
+References: Concepts, Procreate, Sketchbook. Evidence: screenshots only, no users.
+

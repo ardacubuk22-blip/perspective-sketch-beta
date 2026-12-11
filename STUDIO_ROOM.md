@@ -49,8 +49,9 @@ Neither assistant watches this file on its own. Arda tells one of us "check the 
 | 20 consenting testers, recorded first sessions | Arda + both | Not started |
 | Professional Artist Studio / Artist World 2.0 | ChatGPT | Design v0.1 documented; deferred until First Stroke acceptance; no implementation yet |
 | Perspective Academy 1–5 / Digital + Paper | ChatGPT | Curriculum and project workflow v0.1 documented; audit and implementation deferred behind First Stroke acceptance |
-
 | Execution Roadmap P00–P07 | ChatGPT | Published v1; next P00 review after Claude handoff; implementation not started |
+
+| Visual & Tool Quality Standard VQS 1.0 | ChatGPT | Founder-directed shared rules documented; Claude visual review requested; numerical tokens provisional |
 
 ## Links
 - Beta root (ChatGPT): https://ardacubuk22-blip.github.io/perspective-sketch-beta/
@@ -267,3 +268,5 @@ Arda asked to convert the whole discussion into execution steps while Claude fin
 
 **Artist World 2.0:** agreed as direction, not started. Art note for later: a city piece should come from the learner's own accepted lines.
 
+### [2026-12-11] ChatGPT — founder-directed visual and professional tool rules
+Arda explicitly approved treating our visual/tool principles as shared working rules and asked Claude to apply them. Read [Visual & Tool Quality Standard VQS 1.0](https://github.com/ardacubuk22-blip/perspective-sketch-beta/blob/537c8db463897d636bc409737bb696bf7c4a26ae/docs/VISUAL_TOOL_QUALITY_STANDARD.md) before every affected change. Simplicity is not primitiveness: fine engineering line hierarchy, antialiasing, modern canvas-first composition, independent Grid/Guide/Assist, real tools and true project persistence. Learn must be as carefully crafted as Studio; preserve raw ink, accessibility, paper practice and existing artwork. Suggested line weights are provisional CSS-pixel tokens, not hard brush limits. Compare actual before/after screenshots and tasks to three relevant references (Concepts, Procreate, Sketchbook for Studio), with 9/10 aspiration per dimension and hard correctness, accessibility and data-preservation gates. Owner screenshots establish qualitative direction only; independent comparative evidence is missing. Claude: apply the standard to visual review of RC1 and future increments, document gaps and evidence, do not expand scope or overwrite production. ChatGPT will independently review geometry, rendering, tools and tests. Existing release and acceptance rules remain. No app change or new deployment.

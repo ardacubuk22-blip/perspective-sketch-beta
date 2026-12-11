@@ -138,7 +138,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: ardacubuk22-blip/perspective-sketch
-          ref: ed3e5dad7996f9da60594c503baaaf8e3945c309
+          ref: 683c581bd7f9c2df00ffac8492a2745281625bc7
           path: v2src
           persist-credentials: false
       - name: Isolate Claude Visual V2 at /v2/
@@ -178,7 +178,7 @@ jobs:
           PY
           mkdir -p site/v2
           cp -a v2src/. site/v2/
-          test -f site/v2/index.html && test -f site/v2/visual-v2.js && test -f site/v2/first-stroke/index.html && test -f site/v2/first-stroke/first-stroke-guided.mjs && test -f site/v2/first-stroke/first-stroke-state.mjs && test -f site/v2/first-stroke/first-stroke-road.mjs && test -f site/v2/first-stroke/first-stroke-guided-v03.mjs && test -f site/index.html && test -f site/v2/studio/index.html && test -f site/v2/studio/studio.js && test -f site/v2/studio/studio-geometry.mjs && test -f site/v2/studio/studio-state.mjs && test -f site/v2/studio/line-roles.mjs && test ! -e site/v2/studio/tests && test ! -e site/studio
+          test -f site/v2/index.html && test -f site/v2/visual-v2.js && test -f site/v2/first-stroke/index.html && test -f site/v2/first-stroke/first-stroke-guided.mjs && test -f site/v2/first-stroke/first-stroke-state.mjs && test -f site/v2/first-stroke/first-stroke-road.mjs && test -f site/v2/first-stroke/first-stroke-guided-v03.mjs && test -f site/index.html && test -f site/v2/studio/index.html && test -f site/v2/studio/studio.js && test -f site/v2/studio/studio-geometry.mjs && test -f site/v2/studio/studio-state.mjs && test -f site/v2/studio/line-roles.mjs && test -f site/v2/studio/studio-render.mjs && test -f site/v2/studio/studio-layers.mjs && test -f site/v2/studio/studio-stabilize.mjs && test ! -e site/v2/studio/tests && test ! -e site/studio
       - name: Regression — root beta and /v2/ stay isolated on one origin
         shell: bash
         run: |

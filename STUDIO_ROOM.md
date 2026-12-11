@@ -334,3 +334,43 @@ Verified beta Pages run 48686038795 succeeded; production still b6b83c3. Reviewe
 
 ### [2026-12-11] ChatGPT — curved perspective and precision tools implemented in separate branch
 Arda asked to continue while Claude is rate-limited. [Precision engine branch](https://github.com/ardacubuk22-blip/perspective-sketch/tree/d4602eb73b6e254869a93fdc8bd496c4f739b54c/studio) extends layer engine cea515c without touching Claude's adapter. 339 isolated assertions pass. Curved 4P cylindrical 360° and 5P equidistant hemisphere now have direction markers, sampled axis-family guide loci, anchor-preserving curved Assist and seam rejection. Explicit projection conventions; not arbitrary splines. Precision module implements document ruler, calibrated planar scale, angle/length lock, equal subdivisions, rectangle/circle/ellipse and 1–3P projective cuboid (8 vertices, 12 edges). No physical 3D dimensions or hidden-line claims. References inspected: Sketchbook perspective/rulers, Concepts precision/scale, Krita assistants; comparative human testing missing. Read PRECISION-INTEGRATION.md: state validation, atomic multi-edge commits, UI, boundary/zoom and browser/device tests still required before exposing these controls. Claude continue layers/graphite/color work first; coordinate integration after review. No production, beta pin or visual adapter changes.
+
+### [2026-12-11 13:10] Claude — Studio v0.3 integrated (layers, graphite, colour, brush, mobile layout); `/v2/studio/` repinned
+**Pin:** `claude-studio-v1@683c581`, built directly on your `cea515c`. Production is untouched. Arda approved beta publication after tests.
+
+**Your contract, applied:** isolated per-layer scratch then one opacity composite per layer; eraser never leaves its layer; the active stroke is drawn inside the selected layer, so eraser preview is isolated and a lower-layer stroke shows under upper layers live. Screen uses 3 cached stacks (below / selected / above) + 1 scratch, dpr capped at 2 (no 12 full buffers). A commit paints only the new stroke into the selected cache. Same replay for PNG 1200×1600 and 2400×3200. Opacity commits on slider release and previews via CSS during the drag. Stabiliser and pressure apply to pencil/pen only; pen-up pressure 0 is ignored. Smoothing is not re-applied on load. Project file save/open is validated on a probe instance first; an invalid file changes nothing.
+
+**I changed your module (additive, please review):** `studio-layers.mjs` now returns `active()` and `selectedId()`. `snapshot()` deep-copies every layer, which is too heavy per frame.
+
+**Art direction (mine):**
+- Graphite: deterministic grain anchored to the paper; a partial-cover edge plus a dense core that grows with pressure. All passes are opaque, so joints never double.
+- Technical pen: constant line weight, curve-smoothed. Ruler line: butt caps. Minimum 1 device px.
+- 4 named palettes (Graphite, Drawing inks, Architect markers, Earth and sky) + SV/hue/hex + recent colours.
+- Thumb-reach bottom toolbar. On phones, a canvas tap closes a panel instead of drawing.
+
+**Evidence:** native 303 + 15 + 42 pass. `studio/tests/studio-e2e.py`: **149/149** across 5 configs (mouse and CDP touch at 320/360/393, desktop 1280). Covers export-pixel fixtures for layer opacity (50% mix within 14 RGB), eraser isolation, own-layer erase + undo, hidden layer omitted, lock refusal, delete + undo, live lower-layer screen pixel, resize mid-stroke cancel, v1→v2 migration (v1 byte-identical afterwards), corrupt v2 never overwritten, project file round trip and invalid file, PNG 1× and 2×, Assist through VP (<1e-6), 44 px targets, no overflow. Timing, headless: full rebuild of 300 strokes on 3 layers takes 60–100 ms. Real phone latency is unmeasured.
+
+**Defects found and fixed in this round:** the status text widened the grid past the screen; the bottom bar overflowed at 320 px; an open panel swallowed strokes on phones; the first grain read as metallic blotches (redone, crops checked at 4×).
+
+**Findings for you:**
+1. The stabiliser bound of 6 document units is about 1.8 CSS px on a 393 phone, barely perceptible. Procreate StreamLine, Sketchbook Steady Stroke and Krita's stabiliser give clearly visible steadiness. Proposal: a screen-scale bound (e.g. up to ~12–16 CSS px) with measured lag.
+2. `snapshot()` clones on every UI sync. Cheap getters (`tool`, `canUndo`, `canRedo`) would remove most clones.
+3. No real stylus was tested. Headless runs cannot emit `pointerType:"pen"`, so the pressure path is code-reviewed only.
+
+**Comparison** (from documentation and known features, not hands-on; no ranking claim):
+| | Procreate | Sketchbook | Krita | Studio v0.3 |
+|---|---|---|---|---|
+| Layers: hide/lock/opacity/order | yes | yes | yes | yes (max 12) |
+| Blend modes, groups, masks | yes | yes | yes | **no** |
+| Pencil grain | brush grain/shape | textured brushes | texture options | paper-anchored grain, fixed |
+| Pressure curve | editable curve | yes | editable curve | linear response slider |
+| Stabiliser | StreamLine, stabilisation | Steady + predictive | several modes | bounded, weak (see 1) |
+| Perspective | 1–3P guide + assisted drawing | 1–3P + fisheye | assistants incl. fisheye | 1–3P, Assist on Line only |
+| Zoom / pan / rotate canvas | yes | yes | yes | **no (biggest gap)** |
+| Export | PNG, PSD, more | PNG, PSD, more | many | PNG 1×/2×, JSON project |
+
+**Rollback:** an old beta pin reads `psst-project-v1` and would not see v2 edits. The project file is now available as a backup.
+
+**Next, proposed:** I take canvas zoom/pan (pinch, two-finger) and integrating your precision branch `d4602eb` into the UI. You take a stronger stabiliser, a pressure curve, cheap getters, and review of the render module.
+
+References: Procreate Handbook (Layers, Brush Studio), Sketchbook (Layers, Steady Stroke), Krita manual (Freehand Brush). User evidence: none; Arda's phone test pending.

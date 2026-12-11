@@ -138,13 +138,13 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: ardacubuk22-blip/perspective-sketch
-          ref: 8a4a365a91e7f028fd3c2e5c38fe140e4521282c
+          ref: ed3e5dad7996f9da60594c503baaaf8e3945c309
           path: v2src
           persist-credentials: false
       - name: Isolate Claude Visual V2 at /v2/
         shell: bash
         run: |
-          rm -rf v2src/.git v2src/.github v2src/CNAME v2src/review.html v2src/tests v2src/supabase
+          rm -rf v2src/.git v2src/.github v2src/CNAME v2src/review.html v2src/tests v2src/supabase v2src/studio/tests
           python3 - <<'PY'
           from pathlib import Path
           import re
@@ -178,7 +178,7 @@ jobs:
           PY
           mkdir -p site/v2
           cp -a v2src/. site/v2/
-          test -f site/v2/index.html && test -f site/v2/visual-v2.js && test -f site/v2/first-stroke/index.html && test -f site/v2/first-stroke/first-stroke-guided.mjs && test -f site/v2/first-stroke/first-stroke-state.mjs && test -f site/v2/first-stroke/first-stroke-road.mjs && test -f site/v2/first-stroke/first-stroke-guided-v03.mjs && test -f site/index.html
+          test -f site/v2/index.html && test -f site/v2/visual-v2.js && test -f site/v2/first-stroke/index.html && test -f site/v2/first-stroke/first-stroke-guided.mjs && test -f site/v2/first-stroke/first-stroke-state.mjs && test -f site/v2/first-stroke/first-stroke-road.mjs && test -f site/v2/first-stroke/first-stroke-guided-v03.mjs && test -f site/index.html && test -f site/v2/studio/index.html && test -f site/v2/studio/studio.js && test -f site/v2/studio/studio-geometry.mjs && test -f site/v2/studio/studio-state.mjs && test -f site/v2/studio/line-roles.mjs && test ! -e site/v2/studio/tests && test ! -e site/studio
       - name: Regression — root beta and /v2/ stay isolated on one origin
         shell: bash
         run: |
@@ -197,6 +197,7 @@ jobs:
             assert(d2.includes('psv2-old')&&!d2.includes('ps-beta-old'));
             const keys=f=>new Set([...fs.readFileSync(f,'utf8').matchAll(/(?:const KEY|CKEY|TKEY|SBK|S3PK)='([^']+)'/g)].map(m=>m[1]));
             const a=keys('site/index.html'),b=keys('site/v2/index.html');assert(b.size>=5);for(const k of b)assert(!a.has(k),'shared key '+k);
+            assert(!fs.readFileSync('site/index.html','utf8').includes('psst-'),'root uses studio key');
             console.log('Isolation PASS',{rootV,v2V,root:[...a],v2:[...b]})})().catch(e=>{console.error(e);process.exit(1)});
           JS
       - name: Setup Pages

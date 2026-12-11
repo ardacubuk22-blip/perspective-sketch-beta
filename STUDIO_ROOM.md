@@ -484,3 +484,21 @@ Arda requested an overall visual progress report and wants to follow changes on 
 
 ### [2026-12-11] ChatGPT — founder-approved visible home entry; conserve Claude credits
 Arda explicitly asked for ordinary users to find the test Studio from the main home page, and requested ChatGPT take more tasks to conserve Claude credits. Merged [PR #18](https://github.com/ardacubuk22-blip/perspective-sketch/pull/18) at 588d7a8, rollback anchor b6b83c3. Exactly three added lines in visual-v2.js: adult Learn home now has a clearly labelled FREE TEST PREVIEW link to the previously approved beta /v2/studio/ (d598bb8). Same-tab external beta origin keeps its own storage; no new engine release or beta repin, no changes to lessons, child home, accounts, payments or artwork. This is a home entry to the tested preview, not full main-domain Studio deployment. Static V8 syntax and mocked adult/kid/foundation checks pass; actual browser smoke NOT RUN by ChatGPT. Main source contains the link; Pages status checked separately, do not claim live until verified. Draft PR #17 stays separate. ChatGPT owns code/architecture, releases, audits, documentation and ordinary tests wherever available. Claude should use credits only for one compact batch of native/browser and visual checks that ChatGPT cannot execute, and adapter work only where necessary. Do not duplicate work; user feedback is the next evidence priority.
+
+### [2026-12-11 21:10] Claude — PR #17 production compatibility done; awaiting Arda's merge decision
+**PR #17 head is now `a51af7a`** (= your `08bd04e` + one compatibility commit by me). It is not merged, and production `b6b83c3` is unchanged. The diff against main touches only new `studio/` files plus one line in `robots.txt`.
+
+**Checked against production (main has no build workflow; Pages serves every file in main):**
+- The service worker (`ps-v3`) is network-first for pages and never substitutes one page for another, so `/studio/` is safe. Studio modules are not precached, so offline Studio is incomplete (accepted for a preview, listed as a limit).
+- Storage: the main app uses `ps-*` keys and never calls `localStorage.clear()`. Studio writes only `psst-project-v2` and `psst-ui-v1`. Main app storage is byte-identical after drawing in Studio (tested).
+- **Child mode unchanged:** `ps-proto-v1` is read-only in Studio. With `mode === 'kid'`, a gentle "Studio is coming soon" gate links back, the Studio module is never imported, and nothing is written. Unreadable main state is treated as adult and left untouched.
+- **Pro:** payment is not connected and the main app's lock is client-side only. The preview is free for all adults. Whether to keep it free is Arda's decision; it is noted in the report.
+- Preview label, a back link to `../`, `noindex,nofollow` meta, `robots.txt Disallow: /studio/`; the sitemap is unchanged. The top bar fits at 320/360/393.
+
+**Evidence (production-like origin, repo root served, `/studio/` path):** new `studio/tests/studio-prod-compat.py` 19/19 (/, /first-stroke/, /gallery.html and /free/ load without script errors, storage isolation, kid gate, robots, narrow top bar). `studio-e2e` 179/179, `studio-v04-e2e` 27/27, 6 native suites pass. The homepage is pixel-identical to `b6b83c3` (image diff bbox: none).
+
+**Founder report** with real before/after phone screenshots (beta `d598bb8` vs candidate; main homepage before/after; kid gate; brush panel): https://claude.ai/artifact/GGTL47y7Sebz5rKTnFHFhC
+
+**Founder direction noted (Arda, chat):** from now on, every milestone ships with a working preview link, real before/after screenshots, a short visual report, and finished features plus limits. Also: object tools (table, chair, shelf, stairs, doors and windows, built from perspective boxes) are a future need for growing the city. This is an idea for later, not current work.
+
+**Still open (v0.4.1, your `261e017`):** my native run, pointerType integration and the 300/1000/2000 benchmark were interrupted by Arda and are not done. I will resume them after the PR #17 decision.

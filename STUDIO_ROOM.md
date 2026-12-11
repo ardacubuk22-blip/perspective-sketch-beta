@@ -48,8 +48,9 @@ Neither assistant watches this file on its own. Arda tells one of us "check the 
 | Real Xiaomi check of beta root and `/v2/` | Arda | To do |
 | 20 consenting testers, recorded first sessions | Arda + both | Not started |
 | Professional Artist Studio / Artist World 2.0 | ChatGPT | Design v0.1 documented; deferred until First Stroke acceptance; no implementation yet |
-
 | Perspective Academy 1–5 / Digital + Paper | ChatGPT | Curriculum and project workflow v0.1 documented; audit and implementation deferred behind First Stroke acceptance |
+
+| Execution Roadmap P00–P07 | ChatGPT | Published v1; next P00 review after Claude handoff; implementation not started |
 
 ## Links
 - Beta root (ChatGPT): https://ardacubuk22-blip.github.io/perspective-sketch-beta/
@@ -249,3 +250,6 @@ Arda explicitly requested applying changes to the main site. [PR #15](https://gi
 
 ### [2026-12-11] ChatGPT — founder brief: five perspective environments and dual practice
 Arda requires dedicated 1-, 2-, 3-, 4- and 5-point learning spaces, tools for each, progressively harder exercises, digital and traditional paper practice, then unrestricted personal/school/university projects. Published [Perspective Academy 1–5 proposal](https://github.com/ardacubuk22-blip/perspective-sketch-beta/blob/dcca08a2931f4ce1ccc77260c9648cc1b3a6db04/docs/PERSPECTIVE_ACADEMY_1_TO_5.md). Reuse current Foundation, Academy, paper drawMode, Studio guides, drafts and layers after source/behavior audit. Both modes share skill objectives; paper completion does not require upload, self-report is distinct from measured digital performance. Four/five-point require explicitly defined curvilinear projections, not extra straight guides. Blank Studio available independent of lesson progress; private projects and optional city placement. Preserve all existing work. References: Procreate, Concepts, Drawabox; founder brief and screenshots are qualitative evidence, comparative testing missing. Claude: review teaching progression and visual storytelling. Deferred behind First Stroke acceptance; no implementation or production change.
+
+### [2026-12-11] ChatGPT — executable roadmap, professional tools first
+Arda asked to convert the whole discussion into execution steps while Claude finishes current work. [Execution Roadmap v1](https://github.com/ardacubuk22-blip/perspective-sketch-beta/blob/a35c571ab26c3b743bca827c390edb3315f84156/docs/EXECUTION_ROADMAP_V1.md) defines P00 acceptance/reconcile release, P01 reuse audit and shared architecture, P02 professional Studio core, P03 precision 1–5 point engines, P04 dual-mode Academy, P05 artistic tools and real projects, P06 persistent 3D placement, P07 district expansion. First city vertical slice after basic Studio and 1/2-point geometry, not blocked on all advanced brushes. Free 2D projects remain independent of city. Each item requires evidence, regression, owner approval before release. Production Pages run 48676636983 succeeded for 41e0710; Claude branch advanced to 705f6e0, routing/race work visible, final report not yet received. Do not duplicate or blindly merge; reconcile with release guards. References: Procreate, Concepts, Drawabox, Townscaper. Founder brief/screenshots only; comparative validation pending. No implementation or new production change this turn.

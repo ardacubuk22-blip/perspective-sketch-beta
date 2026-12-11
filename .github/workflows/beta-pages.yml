@@ -138,7 +138,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: ardacubuk22-blip/perspective-sketch
-          ref: 42b648d519bf22048aee46037ffb52e84afe10b4
+          ref: 06bc6ceb0b0bf59fc93ce21c84d18cd4f8490003
           path: v2src
           persist-credentials: false
       - name: Isolate Claude Visual V2 at /v2/
@@ -167,7 +167,7 @@ jobs:
                       s = s.replace(a, b)
                   s = s.replace("const APP_URL='https://ardacubuk22-blip.github.io/perspective-sketch/';", "const APP_URL=location.origin+location.pathname;")
                   s = s.replace('<title>', '<title>BETA V2 · ', 1)
-                  s = s.replace('<body>', '<body><div style="background:#151815;color:#C5EE55;text-align:center;font:600 12px system-ui;padding:6px">BETA V2 · Gallery preview · Local practice only</div>', 1)
+                  s = s.replace('<body>', '<body><div style="background:#151815;color:#C5EE55;text-align:center;font:600 12px system-ui;padding:6px">BETA V2 · 3D Studio v0.9 preview · Local practice only</div>', 1)
                   assert "psv2-proto-v1" in s and 'visual-v2.js' in s
               page.write_text(s, encoding='utf-8')
           # Keep the existing Studio entrance within the beta path, and apply its child gate
@@ -180,16 +180,16 @@ jobs:
           g = gate.read_text(encoding='utf-8')
           assert "localStorage.getItem('ps-proto-v1')" in g
           gate.write_text(g.replace("localStorage.getItem('ps-proto-v1')", "localStorage.getItem('psv2-proto-v1')"), encoding='utf-8')
-          (root / 'tablet-preview-version.txt').write_text('42b648d519bf22048aee46037ffb52e84afe10b4\n', encoding='utf-8')
+          (root / 'tablet-preview-version.txt').write_text('06bc6ceb0b0bf59fc93ce21c84d18cd4f8490003\n', encoding='utf-8')
           sw = root / 'sw.js'
           # psv2- never matches the root beta cleanup (ps-beta-*) or production (ps-vN), and V2 only cleans psv2-*.
-          s = sw.read_text(encoding='utf-8').replace("const V='ps-v3';", "const V='psv2-beta-gallery-42b648d';").replace("/^ps-v[0-9]+$/.test(k)", "k.startsWith('psv2-')")
-          assert "const V='psv2-beta-gallery-42b648d'" in s and "k.startsWith('psv2-')" in s
+          s = sw.read_text(encoding='utf-8').replace("const V='ps-v3';", "const V='psv2-beta-perspective-06bc6ce';").replace("/^ps-v[0-9]+$/.test(k)", "k.startsWith('psv2-')")
+          assert "const V='psv2-beta-perspective-06bc6ce'" in s and "k.startsWith('psv2-')" in s
           sw.write_text(s, encoding='utf-8')
           PY
           mkdir -p site/v2
           cp -a v2src/. site/v2/
-          test -f site/v2/index.html && test -f site/v2/visual-v2.js && test -f site/v2/first-stroke/index.html && test -f site/v2/first-stroke/first-stroke-guided.mjs && test -f site/v2/first-stroke/first-stroke-state.mjs && test -f site/v2/first-stroke/first-stroke-road.mjs && test -f site/v2/first-stroke/first-stroke-guided-v03.mjs && test -f site/index.html && test -f site/v2/studio/index.html && test -f site/v2/studio/studio.js && test -f site/v2/studio/studio-geometry.mjs && test -f site/v2/studio/studio-state.mjs && test -f site/v2/studio/line-roles.mjs && test -f site/v2/studio/studio-render.mjs && test -f site/v2/studio/studio-layers.mjs && test -f site/v2/studio/studio-stabilize.mjs && test -f site/v2/studio/studio-library.mjs && test ! -e site/v2/studio/tests && test ! -e site/studio
+          test -f site/v2/index.html && test -f site/v2/visual-v2.js && test -f site/v2/first-stroke/index.html && test -f site/v2/first-stroke/first-stroke-guided.mjs && test -f site/v2/first-stroke/first-stroke-state.mjs && test -f site/v2/first-stroke/first-stroke-road.mjs && test -f site/v2/first-stroke/first-stroke-guided-v03.mjs && test -f site/index.html && test -f site/v2/studio/index.html && test -f site/v2/studio/studio.js && test -f site/v2/studio/studio-geometry.mjs && test -f site/v2/studio/studio-state.mjs && test -f site/v2/studio/line-roles.mjs && test -f site/v2/studio/studio-render.mjs && test -f site/v2/studio/studio-layers.mjs && test -f site/v2/studio/studio-stabilize.mjs && test -f site/v2/studio/studio-library.mjs && test -f site/v2/studio/lab/workspace.html && test -f site/v2/studio/lab/objects.html && test -f site/v2/studio/lab/dog-render.mjs && test ! -e site/v2/studio/tests && test ! -e site/studio
       - name: Regression — root beta and /v2/ stay isolated on one origin
         shell: bash
         run: |

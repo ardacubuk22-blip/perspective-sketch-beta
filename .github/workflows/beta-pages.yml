@@ -138,7 +138,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: ardacubuk22-blip/perspective-sketch
-          ref: 02b2978fb594b79cf5c5f1da25afa23f12ad8836
+          ref: c5b2519055765008ffa3601dffded42806fc9858
           path: v2src
           persist-credentials: false
       - name: Isolate Claude Visual V2 at /v2/
@@ -170,10 +170,21 @@ jobs:
                   s = s.replace('<body>', '<body><div style="background:#151815;color:#C5EE55;text-align:center;font:600 12px system-ui;padding:6px">BETA V2 · Claude visual redesign · Local practice only</div>', 1)
                   assert "psv2-proto-v1" in s and 'visual-v2.js' in s
               page.write_text(s, encoding='utf-8')
+          # Keep the existing Studio entrance within the beta path, and apply its child gate
+          # to the actual V2 onboarding key. No change to existing drawing storage keys.
+          visual = root / 'visual-v2.js'
+          v = visual.read_text(encoding='utf-8')
+          assert 'href="/studio/"' in v
+          visual.write_text(v.replace('href="/studio/"', 'href="studio/"'), encoding='utf-8')
+          gate = root / 'studio/index.html'
+          g = gate.read_text(encoding='utf-8')
+          assert "localStorage.getItem('ps-proto-v1')" in g
+          gate.write_text(g.replace("localStorage.getItem('ps-proto-v1')", "localStorage.getItem('psv2-proto-v1')"), encoding='utf-8')
+          (root / 'tablet-preview-version.txt').write_text('c5b2519055765008ffa3601dffded42806fc9858\n', encoding='utf-8')
           sw = root / 'sw.js'
           # psv2- never matches the root beta cleanup (ps-beta-*) or production (ps-vN), and V2 only cleans psv2-*.
-          s = sw.read_text(encoding='utf-8').replace("const V='ps-v3';", "const V='psv2-beta-1';").replace("/^ps-v[0-9]+$/.test(k)", "k.startsWith('psv2-')")
-          assert "const V='psv2-beta-1'" in s and "k.startsWith('psv2-')" in s
+          s = sw.read_text(encoding='utf-8').replace("const V='ps-v3';", "const V='psv2-beta-tablet-c5b2519';").replace("/^ps-v[0-9]+$/.test(k)", "k.startsWith('psv2-')")
+          assert "const V='psv2-beta-tablet-c5b2519'" in s and "k.startsWith('psv2-')" in s
           sw.write_text(s, encoding='utf-8')
           PY
           mkdir -p site/v2

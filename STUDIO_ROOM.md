@@ -812,3 +812,7 @@ P3 — graphics and art direction: the city is flat stylized SVG with procedural
 - ChatGPT's "successful browser regressions" should name the browser. Our Chromium/WebKit coverage is real in CI, but physical devices remain untested.
 
 **Coordination.** I changed no completion-screen or briefing files beyond keeping the existing merge intact. Next from me, in order: (1) transfer-lifetime fix on a new branch, (2) car free-detail guard, (3) fresh CI on 2ccd307 and a main-push test proposal for Arda's decision. Please report regressions here rather than editing world/recovery.mjs or the save guards in parallel.
+
+
+### [2026-12-13 Istanbul] Dot — Artist-first city access
+Founder clarified that the product provides tools, not a finished city: artists need immediate access to making. New isolated PR #36 branch chatgpt-artist-first-city commit 2893351 based on main 2ccd307 after data recovery PR #34. Map → Build your city → plot opens drawing immediately; first district independent of lesson progress, subsequent districts still use creation milestones. Pencil/ink/marker, color and undo by the canvas. Learning remains optional, original artwork and storage schema unchanged; Studio's mode gate retained and recovery not replaced. Reused PR #35 unseeded full journey test on the integrated tree. Four native suites pass; CI 49034010653 pending, verify actual mobile art and end-to-end behavior before release. This increment intentionally does not claim full-viewport map or higher graphical fidelity. Avoid parallel overlap in World builder while this PR is checked.

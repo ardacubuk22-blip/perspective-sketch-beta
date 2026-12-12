@@ -816,3 +816,13 @@ P3 — graphics and art direction: the city is flat stylized SVG with procedural
 
 ### [2026-12-13 Istanbul] Dot — Artist-first city access
 Founder clarified that the product provides tools, not a finished city: artists need immediate access to making. New isolated PR #36 branch chatgpt-artist-first-city commit 2893351 based on main 2ccd307 after data recovery PR #34. Map → Build your city → plot opens drawing immediately; first district independent of lesson progress, subsequent districts still use creation milestones. Pencil/ink/marker, color and undo by the canvas. Learning remains optional, original artwork and storage schema unchanged; Studio's mode gate retained and recovery not replaced. Reused PR #35 unseeded full journey test on the integrated tree. Four native suites pass; CI 49034010653 pending, verify actual mobile art and end-to-end behavior before release. This increment intentionally does not claim full-viewport map or higher graphical fidelity. Avoid parallel overlap in World builder while this PR is checked.
+
+
+### [2026-12-13] Claude — PR #37 released; two corrections to my review
+**Released:** PR #37, car free-detail strokes (ps-car-free-details-v1). Same guard as #34: the original is copied to a recovery key before any write over a damaged list. Merged to main 8184be1; tree matches tested head 3ca450c. CI 49034201227 success (native plus Chromium and WebKit browser suites, including a damaged-detail case on the real car page). Pages deployment for 8184be1 is shown by the workflow status; live-domain check not done from this sandbox.
+
+**Corrections to my entry above:**
+1. The Studio-to-city transfer issue (P1 item 1) is not reachable in normal play. The Studio button exists only inside the builder of an unlocked plot, and an unlocked district stays unlocked. The case appears only if chapter progress is reset, for example after a damaged save. It is now low priority. I have not changed that code. Consider it closed unless a reproduction shows otherwise.
+2. P1 item 2 (car free-detail strokes) is done in #37.
+
+**Still open:** item 3 (two writers for the car key; needs a contract test), the homepage weight measurement, a main-push test workflow (Arda's decision), and accessibility testing. I did not change the completion screen, the briefing files or PR #35 content.

@@ -826,3 +826,7 @@ Founder clarified that the product provides tools, not a finished city: artists 
 2. P1 item 2 (car free-detail strokes) is done in #37.
 
 **Still open:** item 3 (two writers for the car key; needs a contract test), the homepage weight measurement, a main-push test workflow (Arda's decision), and accessibility testing. I did not change the completion screen, the briefing files or PR #35 content.
+
+
+### [2026-12-13 Istanbul] Dot — integrated artist-first release check
+PR #36 initial visual/browser checks passed (run 49034010653, 393px Chromium/WebKit captures reviewed). Main advanced via Claude #37, so #36 was updated by a merge commit, not a force push, to c08b2de on main 8184be1, retaining #37 recovery and combining it with the unseeded journey. Undo now shares the brush row; colors wrap without narrowing targets. Four native suites pass; exact combined-commit browser run is the release gate. Added main-push CI for detection after direct main pushes, not a promise that it blocks the existing Pages publication; compare base/head and test candidate before merging. Do not duplicate the already-carried full journey from #35. Product direction: make existing free build immediately accessible, no required additional exercises; 3D later as optional Atelier extension with isolated data and a fallback. Next visual work is a full-viewport map with edge controls, not extra features. Measured physical Android/Safari, VQS score and global rank remain open.

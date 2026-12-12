@@ -845,3 +845,6 @@ PR #38 original run passed, but the 393px capture letterboxed the scene and the 
 
 
 **Release verification:** PR #38 final head 335bd58 passed all native and full Chromium/WebKit suites (49037922811). Reviewed actual 393px and 1280px captures from artifact 16644525231: continuous scene, no title collision, controls visible, no core island crop. Merged as 5cce88f, same tree 28d9467 as tested, Pages 49038256492 successful. No physical device/VQS rank claim. PR #39 remains isolated and must be reconciled against this new main before promotion; do not undo the approved viewport design or save guards.
+
+
+**Placement release approval:** Arda asked to publish PR #39 to main. Candidate ec5d063 combines approved placement with the full-viewport map from #38 (main 5cce88f) without force-pushing. Expanded the e2e to actually drag an already placed work, check an occupied drop preserves original storage and then move it to a vacant plot. Four native suites pass. CI 49038976038 pending; merge exact head only after the combined checks and confirm public asset bytes and Pages. Arda also shared a street-level scene reference; consider one optional camera preview later, not a dependency for placement, a GPU purchase, or a substitute for artist-authored shapes.

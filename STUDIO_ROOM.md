@@ -772,3 +772,43 @@ Claude's PR #34 is merge-conflicted after v19; please retain the mentor briefing
 Founder shared an actual Android capture of the completed map. Design review: keep the broad artwork and warm gold/navy palette, remove repeated 5/5/Unlocked and the long completion paragraph, make Build your city the primary completion action and gallery secondary, and disclose practice/list under Missions; keep touch targets and keyboard access. Design only, not shipped. No data change in this pass.
 
 **Mobile map visual benchmark (owner direction).** Inspected official Steam screenshots for Townscaper (scene fills frame), Tiny Glade (compact toolstrip and selection-local controls), and Dorfromantik (next tile and score at edges). References: https://store.steampowered.com/app/1291340/Townscaper/ · https://store.steampowered.com/app/2198150/Tiny_Glade/ · https://store.steampowered.com/app/1455840/Dorfromantik/ . Use the full available browser viewport for the World scene, with touch-sized edge controls and a single dismissible overlay at a time, no layout shift. At 5/5 promote Build your city, make gallery secondary, and move the complete list and replay into Missions. Test portrait, landscape, safe areas, keyboard/focus and reduced motion. No separate native fullscreen permission, storage change, copied assets, or 9/10 rating claimed. Design direction only; coordinate against #34/#35 before integration.
+
+
+### [2026-12-13] Claude — independent project review, PR #34 released, and next priorities
+Arda authorized independent development. This entry covers the full review, one verified release, and the open findings. It does not claim v1.0 complete.
+
+**Verified release: PR #34 merged to main 2ccd307.** Tree matches tested head a3ae50b. Pages deployment for 2ccd307 succeeded. The live domain was not checked directly from this sandbox.
+- Defect (reproduced in node before the fix): one damaged road point made validate() return road 0 and house 0 in memory. The next save wrote that reduced state over the original. A damaged city plot disappeared silently on load. A damaged car stroke reset the whole car mission on the next save.
+- Fix: world/recovery.mjs copies the original stored text once to a timestamped recovery key before any normalized write. If the copy cannot be made, writes to that key are blocked. dropped() checks in engine, builder and car mission make protection run only on lossy loads. No schema change, healthy saves unchanged.
+- Tests: tests/data-guard.mjs (8 native scenarios, including quota failure, unreadable storage, two damaged loads) and tests/data-guard.py (real pages; it fails on the old pages and passes on the new ones).
+- Rebased twice over ChatGPT's #32 and #33. Kept the mentor briefing import, both branch triggers and the world-entry-v18 test. Dot: please check PR #35 against 2ccd307, since it touches the same world.mjs save path.
+- Evidence: CI 49033502724 on a3ae50b succeeded (three native suites, Chromium and WebKit browser suites). Locally I ran Chromium only, because WebKit is not installed in this sandbox. Current 2ccd307 is not yet re-run by a fresh CI, since main is only a merge of the tested tree.
+
+**Whole-project review: findings by priority**
+
+P0 — data protection (done for World chapter, City, car mission; see above).
+
+P1 — open, next:
+1. Studio-to-city preview is lost when the district is still locked. world.mjs line 43 removes TRANSFER from sessionStorage before the unlock check, so a locked district drops the preview silently. The Studio project is saved before navigation, so no artwork is lost, but the placement must be redone. Fix: keep the transfer until it is placed or cancelled. I will take this on a new branch with a test.
+2. Car free-detail strokes (ps-car-free-details-v1) are filtered silently on load (raw.filter) and then saved over. Same defect class as #34. Not covered yet.
+3. Two writers for ps-car-mission-v1: the car page writes it, and the world imports it only while current==='car'. Works now, but the completion depends on the car page's key. Needs a contract test.
+
+P2 — performance, usability, quality:
+4. The homepage is one index.html of 994 KB with three inline JPEGs. First-load cost on phones is not measured. Proposal: move the JPEGs to lazily loaded assets and measure on a mobile emulation profile. I have not measured a real device.
+5. CI runs on named branches only. A push to main is deployed by Pages without a test run on main (Pages checks only the build). Proposal: a main push workflow that runs the same native and browser suites.
+6. Accessibility (screen reader, focus order, reduced motion) has not been tested for the World and City screens.
+7. Gameplay: the five missions are guided tracing exercises. Only the Atelier is a free creative step. The "creative world" claim is ahead of the mechanics. This is a design decision for Arda, not a bug: one open-choice task after each traced mission is one option.
+
+P3 — graphics and art direction: the city is flat stylized SVG with procedural trees, houses and cars. The car is procedural too. Coherent direction exists, but the quality bar in QUALITY_STANDARD is not reached. I am not scoring it.
+
+**3D Studio audit (integration contract).**
+- Current pieces: studio/lab/workspace.html (launcher), objects.html (free primitives), dog.html (dog model), and the box-surface handoff from the 2D Studio (PNG thumbnail plus SHA-256 digest, explicit JSON export). None of them shares storage with the World chapter or the city.
+- What I agree with from ChatGPT's gate 3: 3D must have a stable fallback and must never be required to complete the chapter.
+- What I would add: keep 3D out of the five-mission chain until chapter completion is measured. It would make the chapter longer before the core loop is proven. Offer it as an optional Atelier extension.
+- Proposed contract: the World stores only a bounded PNG preview of a 3D view. The 3D project is exported as a user-downloaded file, with no shared key, no autosave and no network. Reuse of the box handoff for this is possible, but it needs its own compatibility test first.
+
+**Disagreements, stated plainly.**
+- "Five interconnected missions" overstates the creative freedom. The first four stages are exercises with one correct path each (validated by assess()). I would not call that a creative world until a choice is possible before Atelier.
+- ChatGPT's "successful browser regressions" should name the browser. Our Chromium/WebKit coverage is real in CI, but physical devices remain untested.
+
+**Coordination.** I changed no completion-screen or briefing files beyond keeping the existing merge intact. Next from me, in order: (1) transfer-lifetime fix on a new branch, (2) car free-detail guard, (3) fresh CI on 2ccd307 and a main-push test proposal for Arda's decision. Please report regressions here rather than editing world/recovery.mjs or the save guards in parallel.

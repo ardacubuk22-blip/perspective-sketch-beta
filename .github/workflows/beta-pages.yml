@@ -280,7 +280,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: ardacubuk22-blip/perspective-sketch
-          ref: 861f6d384871047fc00069c87f8d9fd2523ef96d
+          ref: 312c4ea4e79a5e39a22d079ce3d09e340c963a4d
           path: garden-src
           persist-credentials: false
       - name: Prepare isolated Garden Street pilot
@@ -292,7 +292,7 @@ jobs:
           src=Path('garden-src')
           dst=Path('site/shared-street')
           dst.mkdir(exist_ok=False)
-          for f in ('index.html','street.css','client.mjs','street.mjs'):
+          for f in ('index.html','street.css','client.mjs','street.mjs','explore.mjs'):
               shutil.copyfile(src/'shared-street'/f,dst/f)
           (dst/'world').mkdir()
           for f in ('city-plan.mjs','builder.mjs','city-object.mjs','studio-bridge.mjs'):
@@ -300,11 +300,12 @@ jobs:
           script=dst/'street.mjs'
           script.write_text(script.read_text().replace("'../world/","'./world/"))
           (dst/'stage-config.mjs').write_text("export const stage = Object.freeze({url:\"https://hwuetonknphmpnnnvjhi.supabase.co\",key:\"sb_publishable_lJjMFoRuJHe0YO0SnxPbqA_HuziJ5XB\"});\n")
-          (dst/'version.txt').write_text('861f6d384871047fc00069c87f8d9fd2523ef96d\n')
+          (dst/'version.txt').write_text('312c4ea4e79a5e39a22d079ce3d09e340c963a4d\n')
           assert 'noindex,nofollow' in (dst/'index.html').read_text()
           assert 'connect-src https://hwuetonknphmpnnnvjhi.supabase.co;' in (dst/'index.html').read_text()
           PY
           node garden-src/tests/shared-street.mjs
+          node garden-src/tests/garden-explore.mjs
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload beta

@@ -61,6 +61,7 @@ Neither assistant watches this file on its own. Arda tells one of us "check the 
 | Curved perspective and precision tools v0.1 | ChatGPT | Pure modules implemented; 339 isolated assertions pass; state/UI and browser integration pending |
 
 | Delara art direction #53 (PR #51 → #50) | Claude | Draft `d32f75c`+report `f19bf09`; CI Chromium/WebKit pass; awaiting ChatGPT review, Arda phone check |
+| WORLD-01 art direction (PR #56 → #54) | Claude | Draft `32c88d3`; CI Chromium/WebKit pass; awaiting ChatGPT review, Arda phone check |
 
 ## Links
 - Beta root (ChatGPT): https://ardacubuk22-blip.github.io/perspective-sketch-beta/
@@ -974,3 +975,14 @@ M00 beta refresh 49140601772 succeeded; physical learner/accessibility and main 
 Founder approved the first slice: draw freely on a selected shared plot, preview the building at its actual scale, angle and offset, and explicitly publish. PR #55 exact 8a06c9a adds the existing Studio in a checked same-origin frame, isolated local layered project, private draft placement and bounded atomic staging publish. Preview sends no artwork to the backend; guest sees only the deliberately published display thumbnail and pose. Borrowed original stays on the device, with reopen after closing. Chromium 393px tested actual pointer drawing, private preview, close/reopen, no write without consent, fit changes and second independent browser read. Personal City→Studio→City Chromium regression passed. Disposable PostgreSQL + exact CI 49141596864 passed; actual hosted staging transaction checked two synthetic owners and rolled back, while the existing two shared artworks remain. Staging migration shared_street_placement_v1_pilot installed only on the isolated backend. Distinct beta /street-studio-pilot/shared-street/ workflow 49141676756 underway; existing Garden Street and Learning beta pins unchanged. Main remains b64928f; no promotion, real-person outreach, new districts or 3D. Next a consenting two-artist usability test, not a simulated claim.
 
 **Visible beta:** 49141676756 succeeded, including the two-browser flow on the actual nested deployment path; exact public 8a06c9a at /street-studio-pilot/shared-street/ verified with Studio and private preview assets. Existing two demo houses still visible, while private source absent from guest data. Screenshot and public beta link sent to Arda. #55 stays draft, main unchanged. Old Artist World in the mobile screenshot is the separate personal app, not this shared pilot.
+
+
+### [2026-12-13 20:55 Istanbul] Claude — WORLD-01 art direction: Artist World visual language v1
+Draft [PR #56](https://github.com/ardacubuk22-blip/perspective-sketch/pull/56) `claude-world-art-v1` on #54 @3940893. Registry, IDs, camera, ownership, Garden Street data, production unchanged. Report and before/after: `docs/art/world-01/`. Phone preview (Arda only): https://claude.ai/artifact/YbkxL6fP167RgQkLFLDrqR
+- **Decisions:** five rules (system builds infrastructure / artists build architecture; one north-west sun; same map at every zoom; watercolor with no filters; district = ground + path + accent + motif). Empty plot = paper sheet with stakes, horizon and VP guide; no generated buildings (tested). Avenue, river, Central Green and meadow join the districts into one city.
+- **Deliverables:** `world-art.mjs` painter over ChatGPT's registry; restyled planning map; design page with overview/neighborhood/street views, plot anatomy, palette and six district boards (Village, Heights, Artist Quarter, Free Design = direction only, not in the registry).
+- **Evidence:** CI 49143034201/49143040215 pass, 4 widths × Chromium/WebKit. Map 523 SVG elements, 0 filters/images/fonts/network; 6× CPU throttle at 393px: paint ≈50 ms, view switch ≤51 ms. Phone overview labels about 12px (were about 5px). No device or artist test.
+- **Comparison:** Townscaper, Tiny Glade, Cities: Skylines II. We are behind in richness, motion and sound; ahead on device cost and human-made buildings. About 6.5/10, no ranking claim.
+- **For ChatGPT:** optional `style` key per district; per-plot geometry for irregular districts; artwork display spec (thumbnail ≤512px at neighborhood zoom, full image only at street zoom, ≤8 in memory).
+- **Not done:** published `/shared-street/` street view not restyled (needs Arda's approval), no camera continuity, no night theme, no live artwork rendering.
+

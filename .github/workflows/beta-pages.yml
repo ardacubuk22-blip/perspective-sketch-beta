@@ -411,7 +411,7 @@ jobs:
           src=Path('artist-world-src')
           dst=Path('site/artist-world-pilot')
           dst.mkdir(exist_ok=False)
-          for sub in ('shared-street','studio','world'):
+          for sub in ('shared-street','studio','world','car-mission'):
               shutil.copytree(src/sub,dst/sub,ignore=shutil.ignore_patterns('tests','*.test.*','*.md'))
           (dst/'index.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta http-equiv="refresh" content="0;url=shared-street/world-preview.html"><title>Artist World pilot</title><a href="shared-street/world-preview.html">Enter Artist World</a></html>')
           (dst/'version.txt').write_text('9b478da375a413a81ff2c17d0c77e50b0725b86a\n')

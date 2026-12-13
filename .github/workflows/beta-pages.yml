@@ -534,6 +534,43 @@ jobs:
           assert.deepEqual(remote,[]);assert.deepEqual(errors,[]);
           }finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});
           JS
+      # Exact-head private-on-device Foliage review, isolated from all other beta archives.
+      - name: Checkout Studio foliage candidate
+        uses: actions/checkout@v6
+        with:
+          repository: ardacubuk22-blip/perspective-sketch
+          ref: 6a483d4782a88dd8b4ab787aa7b8757a2bcb9514
+          path: foliage-src
+          persist-credentials: false
+      - name: Prepare and verify the isolated foliage Studio
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+          src=Path('foliage-src')
+          dest=Path('site/foliage-pilot')
+          shutil.copytree(src/'studio',dest/'studio',ignore=shutil.ignore_patterns('tests','*.test.mjs'))
+          (dest/'world').mkdir()
+          for f in (src/'world').glob('*.mjs'):
+              shutil.copyfile(f,dest/'world'/f.name)
+          for f in (dest/'studio').rglob('*'):
+              if f.suffix in {'.js','.mjs','.html'}:
+                  s=f.read_text().replace('psst-','psfoliage-')
+                  if f==dest/'studio/studio.js':
+                      assert "cityParam=QS.get('cityPlot')" in s
+                      s=s.replace("cityParam=QS.get('cityPlot')","cityParam=null")
+                  if f==dest/'studio/index.html':
+                      s=s.replace('<head>','<head><meta name="robots" content="noindex,nofollow">',1)
+                      s=s.replace('<a class="home" href="../"','<a class="home" href="../../"',1)
+                  f.write_text(s)
+          (dest/'version.txt').write_text('6a483d4782a88dd8b4ab787aa7b8757a2bcb9514\n')
+          PY
+          python3 -m http.server 8772 --bind 127.0.0.1 --directory site >/tmp/foliage-prefix.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 15); do curl -fsS http://127.0.0.1:8772/foliage-pilot/studio/ >/dev/null && break; sleep 1; done
+          "$RUNNER_TEMP/street-studio-venv/bin/python" foliage-src/studio/tests/studio-foliage-e2e.py http://127.0.0.1:8772/foliage-pilot/studio/
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload beta

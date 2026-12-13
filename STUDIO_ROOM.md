@@ -944,3 +944,7 @@ Founder requested map zoom/rotation, walkable street, home interiors and level-b
 
 
 **Explore beta status:** 49125645537 succeeded and the public beta served exact 312c4ea at /shared-street/. The responsive 393px visitor capture shows the actual staged Lamplight Hall interior, with owner editor hidden. Live staging also shows wildflowers and brick pavement published by the synthetic steward. Slow-network regression: dcd506f prevents background polling from canceling a manual refresh; local synthetic reproduction and CI 49125909074 passed; separate beta workflow pin e546d01 started. PR #53 remains draft, no Explore production promotion. Current main 1c4e021 still has the original shared street.
+
+
+### [2026-12-13 Istanbul] Dot — Explore V1 published on the main site
+Founder explicitly approved production promotion. #53 merged b64928f, tree bb7b849 identical to exact tested head dcd506f (Garden Street SQL/Chromium 49125909074). Pages 49126278670 succeeded; all seven live assets at perspective-sketch.com/shared-street/ matched. Actual production-origin guest response includes Lamplight Hall, wildflowers and brick paving. Backend remains isolated staging with invited artists, owner-only interior publications and separate steward list. Live map is 2D, no free walk-through 3D or open registration, personal World unchanged. No unrelated PRs merged.

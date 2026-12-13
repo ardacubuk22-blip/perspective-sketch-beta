@@ -641,6 +641,43 @@ jobs:
           trap 'kill "$server" || true' EXIT
           for i in $(seq 1 15); do curl -fsS http://127.0.0.1:8774/road-learning-pilot/world/ >/dev/null && break; sleep 1; done
           "$RUNNER_TEMP/street-studio-venv/bin/python" /tmp/road-learning-isolated.py http://127.0.0.1:8774/road-learning-pilot/world/
+      # Separate Foundation review; no production routes or progress keys changed.
+      - name: Checkout exact Learn Foundation candidate
+        uses: actions/checkout@v6
+        with:
+          repository: ardacubuk22-blip/perspective-sketch
+          ref: a9131745fc3bca44ca3b36c3a6f1b9101ac52885
+          path: foundation-src
+          persist-credentials: false
+      - name: Package and verify first perspective lessons
+        shell: bash
+        run: |
+          cat > /tmp/pack-foundation-preview.py <<'PY'
+          from pathlib import Path
+          import re,shutil,sys
+          src=Path(sys.argv[1])
+          dst=Path(sys.argv[2])
+          dst.mkdir(parents=True,exist_ok=True)
+          for f in src.iterdir():
+              if f.is_file() and (f.suffix in {'.css','.js','.mjs'} and f.name!='sw.js' or f.name in {'icon-180.png','icon-192.png'}):
+                  shutil.copyfile(f,dst/f.name)
+          shutil.copytree(src/'assets',dst/'assets',dirs_exist_ok=True)
+          s=(src/'index.html').read_text()
+          s=s.replace("const KEY='ps-proto-v1';","const KEY='foundation-preview-ps-proto-v1';",1)
+          s=re.sub(r'<link rel="(?:canonical|manifest)"[^>]+>','',s)
+          s=s.replace("if('serviceWorker' in navigator&&location.protocol==='https:')","if(false)",1)
+          s=s.replace('<head>',"""<head><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; img-src 'self' data: blob:; script-src 'self' 'unsafe-inline'">""",1)
+          s=s.replace('<title>Perspective Sketch','<title>Foundation Preview · Perspective Sketch',1)
+          assert 'foundation-preview-ps-proto-v1' in s and "pointRetry:" in s
+          (dst/'index.html').write_text(s)
+          (dst/'version.txt').write_text(sys.argv[3]+'\n')
+          PY
+          python3 /tmp/pack-foundation-preview.py foundation-src site/foundation-pilot a9131745fc3bca44ca3b36c3a6f1b9101ac52885
+          python3 -m http.server 8777 --bind 127.0.0.1 --directory site >/tmp/foundation-prefix.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 15); do curl -fsS http://127.0.0.1:8777/foundation-pilot/ >/dev/null && break; sleep 1; done
+          FOUNDATION_STATE_KEY=foundation-preview-ps-proto-v1 "$RUNNER_TEMP/street-studio-venv/bin/python" foundation-src/tests/foundation-feedback.py http://127.0.0.1:8777/foundation-pilot/
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload beta

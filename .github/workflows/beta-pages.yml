@@ -216,7 +216,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: ardacubuk22-blip/perspective-sketch
-          ref: 92330ced3d0fe9c1b820f46b0399f3d798bc82bb
+          ref: cc5848f3d766e58110bfdbc9df0f157d35d67b62
           path: learning-src
           persist-credentials: false
       - name: Prepare isolated learning-only preview
@@ -228,8 +228,9 @@ jobs:
           src=Path('learning-src/learning')
           dst=Path('site/learning-pilot')
           dst.mkdir(exist_ok=False)
-          for f in ['adaptive-engine.mjs','independent-assessment.mjs','artist-dna.mjs','assessment-preview.mjs','assessment-preview.html']:
+          for f in ['adaptive-engine.mjs','independent-assessment.mjs','artist-dna.mjs','assessment-preview.mjs','assessment-preview.html','delara-mentor.mjs']:
               shutil.copyfile(src/f,dst/f)
+          shutil.copyfile('learning-src/world/welcome.mjs',dst/'welcome.mjs')
           html=dst/'assessment-preview.html'
           s=html.read_text()
           meta="""<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; form-action 'none'; base-uri 'none'">"""
@@ -240,7 +241,7 @@ jobs:
           assert 'id="preview-adult"' in s
           html.write_text(s)
           js=dst/'assessment-preview.mjs'
-          s=js.read_text()
+          s=js.read_text().replace("'../world/welcome.mjs'","'./welcome.mjs'")
           s,n=re.subn(r"let mode=null;try\{mode=JSON\.parse\(localStorage\.getItem\('ps-proto-v1'\)\|\|'null'\)\?\.mode\}catch\{\}",'let mode=null;',s,count=1)
           assert n==1
           s=s.replace("if(mode==='adult'){$('gate').hidden=true;$('consent').hidden=false;}", "$('preview-adult').onclick=()=>{mode='adult';$('gate').hidden=true;$('consent').hidden=false;};")
@@ -250,11 +251,12 @@ jobs:
           assert n==1 and 'localStorage' not in s and 'sessionStorage' not in s
           js.write_text(s)
           html.rename(dst/'index.html')
-          (dst/'version.txt').write_text('92330ced3d0fe9c1b820f46b0399f3d798bc82bb\n')
+          (dst/'version.txt').write_text('cc5848f3d766e58110bfdbc9df0f157d35d67b62\n')
           PY
           cd learning-src
           node tests/adaptive-learning.mjs
           node tests/independent-assessment.mjs
+          node tests/delara-mentor.mjs
       - name: Smoke test isolated learning preview
         shell: bash
         run: |
@@ -271,6 +273,12 @@ jobs:
           await p.locator('#preview-adult').click();await p.locator('#start').click();
           assert(await p.locator('#board').isVisible());
           assert.equal(await p.locator('#dna-skills li').count(),6);
+          assert.equal(await p.evaluate(()=>localStorage.length+sessionStorage.length),0);
+          const board=p.locator('#board');
+          for(const a of [[25,25],[25,225]]){const pts=await board.evaluate((s,pts)=>pts.map(([x,y])=>{const q=s.createSVGPoint();q.x=x;q.y=y;const c=q.matrixTransform(s.getScreenCTM());return [c.x,c.y]}),[a,[210,95]]);await p.mouse.move(...pts[0]);await p.mouse.down();await p.mouse.move(...pts[1],{steps:15});await p.mouse.up();}
+          await p.locator('#evaluate').click();assert(await p.locator('#mentor-toggle').isVisible());
+          await p.locator('#mentor-toggle').click();await p.locator('#mentor-show').click();assert.equal(await p.locator('#mentor-hint line').count(),2);
+          await p.locator('#evaluate').click();assert((await p.locator('#feedback').textContent()).includes('Guided practice'));assert.equal(await p.locator('#dna-summary').textContent(),'Not measured yet');
           assert.equal(await p.evaluate(()=>localStorage.length+sessionStorage.length),0);
           assert.deepEqual(errors,[]);
           }finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

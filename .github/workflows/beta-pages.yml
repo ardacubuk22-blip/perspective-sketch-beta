@@ -344,6 +344,53 @@ jobs:
           trap 'kill "$server" || true' EXIT
           for i in $(seq 1 15); do curl -fsS http://127.0.0.1:8767/street-studio-pilot/shared-street/ >/dev/null && break; sleep 1; done
           STREET_BASE=http://127.0.0.1:8767/street-studio-pilot "$RUNNER_TEMP/street-studio-venv/bin/python" street-studio-src/tests/street-studio-browser.py
+      # Independent read-only district camera preview. Preserve all existing pins.
+      - name: Checkout exact district camera candidate
+        uses: actions/checkout@v6
+        with:
+          repository: ardacubuk22-blip/perspective-sketch
+          ref: 6a9d884a3dbf6e198fee4959a9fa7720581ccf38
+          path: district-src
+          persist-credentials: false
+      - name: Prepare and smoke test isolated district preview
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+          src=Path('district-src/shared-street')
+          dst=Path('site/world-districts-pilot')
+          dst.mkdir(exist_ok=False)
+          for f in ('world-districts.mjs','world-camera.mjs','world-art.mjs','world-preview.html','world-preview.css','world-preview.mjs','world-design.html','world-design.css','world-design.mjs'):
+              shutil.copyfile(src/f,dst/f)
+          p=dst/'world-preview.html'
+          s=p.read_text().replace('href="./index.html"','href="../shared-street/"')
+          assert 'connect-src \'none\'' in s
+          p.write_text(s)
+          (dst/'index.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Artist World pilot</title><a href="world-preview.html">Explore the district planning map</a> · <a href="world-design.html">Visual design system</a></html>')
+          (dst/'version.txt').write_text('6a9d884a3dbf6e198fee4959a9fa7720581ccf38\n')
+          PY
+          node district-src/tests/world-camera.mjs
+          node district-src/tests/world-districts.mjs
+          python3 -m http.server 8768 --bind 127.0.0.1 --directory site >/tmp/district-prefix.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 15); do curl -fsS http://127.0.0.1:8768/world-districts-pilot/world-preview.html >/dev/null && break; sleep 1; done
+          NODE_PATH="$RUNNER_TEMP/ps-qa/node_modules" node - <<'JS'
+          const {chromium}=require('playwright'),assert=require('node:assert/strict');
+          (async()=>{const b=await chromium.launch({headless:true,args:['--no-sandbox']});try{
+          const p=await b.newPage({viewport:{width:393,height:851}}), errors=[];p.on('pageerror',e=>errors.push(e.message));
+          await p.goto('http://127.0.0.1:8768/world-districts-pilot/world-preview.html');
+          await p.locator('#camera-in').click();assert.notEqual(await p.locator('#city').getAttribute('viewBox'),'0 0 1200 640');
+          await p.locator('#camera-reset').click();assert.equal(await p.locator('#city').getAttribute('viewBox'),'0 0 1200 640');
+          await p.locator('#garden').click();assert.equal(await p.locator('#enter').getAttribute('href'),'../shared-street/');
+          await p.locator('#modern').click();assert(await p.locator('#enter').isHidden());
+          assert.equal(await p.locator('#city [data-plot-id]').count(),12);
+          assert.equal(await p.evaluate(()=>localStorage.length+sessionStorage.length),0);
+          await p.goto('http://127.0.0.1:8768/world-districts-pilot/world-design.html');assert.equal(await p.locator('[data-board]').count(),6);
+          assert.deepEqual(errors,[]);
+          }finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+          JS
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload beta

@@ -571,6 +571,41 @@ jobs:
           trap 'kill "$server" || true' EXIT
           for i in $(seq 1 15); do curl -fsS http://127.0.0.1:8772/foliage-pilot/studio/ >/dev/null && break; sleep 1; done
           "$RUNNER_TEMP/street-studio-venv/bin/python" foliage-src/studio/tests/studio-foliage-e2e.py http://127.0.0.1:8772/foliage-pilot/studio/
+      # First house: local learning artwork; isolated from every other pilot.
+      - name: Checkout exact first house candidate
+        uses: actions/checkout@v6
+        with:
+          repository: ardacubuk22-blip/perspective-sketch
+          ref: 974bd829218376ab73f5a95814123a7debe698e0
+          path: first-house-src
+          persist-credentials: false
+      - name: Package and verify the isolated first house journey
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil, re
+          src=Path('first-house-src')
+          dst=Path('site/first-house-pilot')
+          for sub in ('world','car-mission','studio'):
+              shutil.copytree(src/sub,dst/sub,ignore=shutil.ignore_patterns('tests','*.test.*','*.md'))
+          keys=r"(?<!fhpilot-)(ps-(?:world-chapter|city-builder|city-studio-transfer|car-design|car-free-details|car-mission|car-shape)-v\d+|psst-)"
+          for sub in ('world','car-mission','studio'):
+              for f in (dst/sub).rglob('*'):
+                  if f.suffix in {'.js','.mjs','.html'}:
+                      f.write_text(re.sub(keys,r'fhpilot-\1',f.read_text()))
+          (dst/'index.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>First House pilot</title><meta http-equiv="refresh" content="0;url=world/"><a href="world/">Open First House</a></html>')
+          (dst/'version.txt').write_text('974bd829218376ab73f5a95814123a7debe698e0\n')
+          q=src/'tests/first-house-browser.py'
+          Path('/tmp/first-house-isolated.py').write_text(re.sub(keys,r'fhpilot-\1',q.read_text()))
+          assert "fhpilot-ps-world-chapter-v1" in (dst/'world/engine.mjs').read_text()
+          assert "fhpilot-ps-city-builder-v3" in (dst/'world/city-storage.mjs').read_text()
+          PY
+          python3 -m http.server 8773 --bind 127.0.0.1 --directory site >/tmp/first-house-prefix.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 15); do curl -fsS http://127.0.0.1:8773/first-house-pilot/world/ >/dev/null && break; sleep 1; done
+          "$RUNNER_TEMP/street-studio-venv/bin/python" /tmp/first-house-isolated.py http://127.0.0.1:8773/first-house-pilot/world/
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload beta

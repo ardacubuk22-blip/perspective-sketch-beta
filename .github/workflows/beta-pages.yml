@@ -391,6 +391,57 @@ jobs:
           assert.deepEqual(errors,[]);
           }finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});
           JS
+      # Integrated Artist World beta; previous independent pilot pins are preserved.
+      - name: Checkout exact integrated artist world candidate
+        uses: actions/checkout@v6
+        with:
+          repository: ardacubuk22-blip/perspective-sketch
+          ref: 1aff348a21c1b02512388d51c5e6bc7ab888dd5d
+          path: artist-world-src
+          persist-credentials: false
+      - name: Prepare and test integrated Artist World pilot
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+          src=Path('artist-world-src')
+          dst=Path('site/artist-world-pilot')
+          dst.mkdir(exist_ok=False)
+          for sub in ('shared-street','studio','world'):
+              shutil.copytree(src/sub,dst/sub,ignore=shutil.ignore_patterns('tests','*.test.*','*.md'))
+          (dst/'index.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta http-equiv="refresh" content="0;url=shared-street/world-preview.html"><title>Artist World pilot</title><a href="shared-street/world-preview.html">Enter Artist World</a></html>')
+          (dst/'version.txt').write_text('1aff348a21c1b02512388d51c5e6bc7ab888dd5d\n')
+          assert "hwuetonknphmpnnnvjhi.supabase.co" in (dst/'shared-street/stage-config.mjs').read_text()
+          PY
+          node artist-world-src/tests/world-published.mjs
+          node artist-world-src/tests/world-camera.mjs
+          node artist-world-src/tests/world-districts.mjs
+          python3 -m http.server 8769 --bind 127.0.0.1 --directory site >/tmp/artist-world-prefix.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 15); do curl -fsS http://127.0.0.1:8769/artist-world-pilot/shared-street/world-preview.html >/dev/null && break; sleep 1; done
+          NODE_PATH="$RUNNER_TEMP/ps-qa/node_modules" node - <<'JS'
+          const {chromium}=require('playwright'),assert=require('node:assert/strict');
+          (async()=>{const b=await chromium.launch({headless:true,args:['--no-sandbox']});try{
+          const c=await b.newContext({viewport:{width:393,height:851},serviceWorkers:'block'}),p=await c.newPage(),errors=[],calls=[];
+          p.on('pageerror',e=>errors.push(e.message));
+          const art='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a0d8AAAAASUVORK5CYII=';
+          await c.route('https://hwuetonknphmpnnnvjhi.supabase.co/**',async r=>{const name=r.request().url().split('/').pop();calls.push(name);if(name==='ps_street_map_placement_v1')return r.fulfill({json:[{plot:2,title:'QA fixture',artist:'QA artist',handle:'qa_artist',art,pose:{}}]});if(name==='ps_street_details_v1')return r.fulfill({json:{interiors:[],landscape:[]}});return r.abort()});
+          await p.goto('http://127.0.0.1:8769/artist-world-pilot/shared-street/world-preview.html');
+          assert.deepEqual(calls,[]);
+          await p.locator('#load-art').click();await p.locator('[data-public-art] image').waitFor();
+          await p.locator('#garden').click();await p.locator('[data-garden-plot="2"]').click();
+          assert.equal(await p.locator('#plot-enter').getAttribute('href'),'./index.html?plot=2');
+          await p.locator('#plot-enter').click();await p.waitForURL('**/artist-world-pilot/shared-street/index.html?plot=2');
+          await p.waitForFunction(()=>document.querySelector('#plot-name')?.textContent==='QA fixture');
+          assert.equal(await p.locator('[data-choice="2"]').getAttribute('aria-pressed'),'true');
+          assert(await p.locator('#art').isHidden());assert(await p.locator('#open-street-studio').isHidden());
+          assert(calls.every(n=>['ps_street_map_placement_v1','ps_street_details_v1'].includes(n)));
+          assert.deepEqual(errors,[]);
+          }finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          STREET_BASE=http://127.0.0.1:8769/artist-world-pilot "$RUNNER_TEMP/street-studio-venv/bin/python" artist-world-src/tests/street-studio-browser.py
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload beta

@@ -314,6 +314,36 @@ jobs:
           PY
           node garden-src/tests/shared-street.mjs
           node garden-src/tests/garden-explore.mjs
+      # Independent Studio-to-plot beta. Existing Garden Street and Learning pins are unchanged.
+      - name: Checkout exact Studio to plot candidate
+        uses: actions/checkout@v6
+        with:
+          repository: ardacubuk22-blip/perspective-sketch
+          ref: 8a06c9ab3fbba66e7f268592291736c8e9abc00e
+          path: street-studio-src
+          persist-credentials: false
+      - name: Prepare isolated Studio to plot beta
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+          src=Path('street-studio-src')
+          dst=Path('site/street-studio-pilot')
+          dst.mkdir(exist_ok=False)
+          for sub in ('shared-street','studio','world'):
+              shutil.copytree(src/sub,dst/sub,ignore=shutil.ignore_patterns('tests','*.test.*','*.md'))
+          (dst/'index.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Studio to plot preview</title><a href="shared-street/">Open Garden Street Studio preview</a> · <a href="../">Back to beta</a></html>')
+          (dst/'version.txt').write_text('8a06c9ab3fbba66e7f268592291736c8e9abc00e\n')
+          assert "hwuetonknphmpnnnvjhi.supabase.co" in (dst/'shared-street/stage-config.mjs').read_text()
+          PY
+          python3 -m venv "$RUNNER_TEMP/street-studio-venv"
+          "$RUNNER_TEMP/street-studio-venv/bin/pip" install playwright
+          python3 -m http.server 8767 --bind 127.0.0.1 --directory site >/tmp/street-studio-prefix.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 15); do curl -fsS http://127.0.0.1:8767/street-studio-pilot/shared-street/ >/dev/null && break; sleep 1; done
+          STREET_BASE=http://127.0.0.1:8767/street-studio-pilot "$RUNNER_TEMP/street-studio-venv/bin/python" street-studio-src/tests/street-studio-browser.py
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload beta

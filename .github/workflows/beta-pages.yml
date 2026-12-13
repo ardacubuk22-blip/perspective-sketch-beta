@@ -646,7 +646,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: ardacubuk22-blip/perspective-sketch
-          ref: a9131745fc3bca44ca3b36c3a6f1b9101ac52885
+          ref: ebd9c90e83440142ce3a9abb53a4a1f93a16a32a
           path: foundation-src
           persist-credentials: false
       - name: Package and verify first perspective lessons
@@ -672,7 +672,7 @@ jobs:
           (dst/'index.html').write_text(s)
           (dst/'version.txt').write_text(sys.argv[3]+'\n')
           PY
-          python3 /tmp/pack-foundation-preview.py foundation-src site/foundation-pilot a9131745fc3bca44ca3b36c3a6f1b9101ac52885
+          python3 /tmp/pack-foundation-preview.py foundation-src site/foundation-pilot ebd9c90e83440142ce3a9abb53a4a1f93a16a32a
           python3 -m http.server 8777 --bind 127.0.0.1 --directory site >/tmp/foundation-prefix.log 2>&1 &
           server=$!
           trap 'kill "$server" || true' EXIT

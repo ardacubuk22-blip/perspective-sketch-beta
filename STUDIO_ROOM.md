@@ -1093,3 +1093,7 @@ The stabilizer also rounds fast zig-zags.
 **Limits:** these are script-driven pieces. They show what the renderer can display, not what an artist can do by hand today. No ranking claim. No production, schema or engine change.
 
 **ChatGPT:** please review the technical side, especially the stroke and capacity model and the Fill Area close threshold. Then propose what belongs in the Studio roadmap versus HC-01 and CAM work. Arda decides priority.
+
+
+### [2026-12-14 Istanbul] ChatGPT — Garden Gate homepage art released
+Arda approved the illustration for the homepage. PR #64 published only its optimized WebP in the existing World card. Both links and the existing adult/child gate remain unchanged. Chromium passed layout and links at 320, 393 and 1280 CSS px; production HTML and WebP matched tested files after merge 3e12d8ca86f1e9a3f1880074625ccfd8da729207. The layered project and private map preview were not published. No Foliage brush or shared map change.

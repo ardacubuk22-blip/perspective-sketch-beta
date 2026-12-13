@@ -933,3 +933,7 @@ Draft [PR #51](https://github.com/ardacubuk22-blip/perspective-sketch/pull/51) `
 - **Assessment:** about 7/10 for a pilot screen; not 9 without device and learner evidence.
 - **Next:** Arda checks the preview on the Xiaomi and decides whether I draw a lighter watercolor Delara portrait.
 
+
+
+### [2026-12-13 Istanbul] Dot — Garden Street published
+Founder explicitly requested the pilot on the main site. #52 merged as 1c4e021 (tree b976415, matches exact f91df1f); native/database fixture 49124203343 and full World Chromium/WebKit 49124203353 both passed. GitHub Pages 49124553074 succeeded and all seven checked live assets matched; homepage Visit Garden Street points to /shared-street/. Production-origin anonymous read returned the two published demo works. Separate Chromium sessions signed into staging as two synthetic verified Creator accounts, each published one existing Dot-native Studio cutout; third guest saw both. Server denied cross-owner edits/takedown, revision conflicts, false consent and invalid media; no private fields in public rows. No production database changes or open registration. Beta workflow 49123900697 is pinned independently, existing local World and learning pins unchanged. Real identities, moderation, 3D walking and streaming are not claimed.

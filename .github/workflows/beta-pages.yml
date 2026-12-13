@@ -280,7 +280,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: ardacubuk22-blip/perspective-sketch
-          ref: 312c4ea4e79a5e39a22d079ce3d09e340c963a4d
+          ref: dcd506f1203248989dcc05cfb409c0f050add581
           path: garden-src
           persist-credentials: false
       - name: Prepare isolated Garden Street pilot
@@ -300,7 +300,7 @@ jobs:
           script=dst/'street.mjs'
           script.write_text(script.read_text().replace("'../world/","'./world/"))
           (dst/'stage-config.mjs').write_text("export const stage = Object.freeze({url:\"https://hwuetonknphmpnnnvjhi.supabase.co\",key:\"sb_publishable_lJjMFoRuJHe0YO0SnxPbqA_HuziJ5XB\"});\n")
-          (dst/'version.txt').write_text('312c4ea4e79a5e39a22d079ce3d09e340c963a4d\n')
+          (dst/'version.txt').write_text('dcd506f1203248989dcc05cfb409c0f050add581\n')
           assert 'noindex,nofollow' in (dst/'index.html').read_text()
           assert 'connect-src https://hwuetonknphmpnnnvjhi.supabase.co;' in (dst/'index.html').read_text()
           PY

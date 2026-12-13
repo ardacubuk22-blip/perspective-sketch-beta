@@ -396,7 +396,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: ardacubuk22-blip/perspective-sketch
-          ref: c2115cd12f6236d2d4da6f4fd3776bc25225e830
+          ref: b0da133769df4924cc4b77b1f486eec907d366aa
           path: artist-world-src
           persist-credentials: false
       - name: Prepare and test integrated Artist World pilot
@@ -411,7 +411,7 @@ jobs:
           for sub in ('shared-street','studio','world'):
               shutil.copytree(src/sub,dst/sub,ignore=shutil.ignore_patterns('tests','*.test.*','*.md'))
           (dst/'index.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta http-equiv="refresh" content="0;url=shared-street/world-preview.html"><title>Artist World pilot</title><a href="shared-street/world-preview.html">Enter Artist World</a></html>')
-          (dst/'version.txt').write_text('c2115cd12f6236d2d4da6f4fd3776bc25225e830\n')
+          (dst/'version.txt').write_text('b0da133769df4924cc4b77b1f486eec907d366aa\n')
           assert "hwuetonknphmpnnnvjhi.supabase.co" in (dst/'shared-street/stage-config.mjs').read_text()
           PY
           node artist-world-src/tests/world-published.mjs

@@ -606,6 +606,41 @@ jobs:
           trap 'kill "$server" || true' EXIT
           for i in $(seq 1 15); do curl -fsS http://127.0.0.1:8773/first-house-pilot/world/ >/dev/null && break; sleep 1; done
           "$RUNNER_TEMP/street-studio-venv/bin/python" /tmp/first-house-isolated.py http://127.0.0.1:8773/first-house-pilot/world/
+      # Road learning: local ungraded practice; isolated from every other pilot.
+      - name: Checkout exact road learning candidate
+        uses: actions/checkout@v6
+        with:
+          repository: ardacubuk22-blip/perspective-sketch
+          ref: 1a64ec0891957e161ac586865f33937bb5f1a079
+          path: road-learning-src
+          persist-credentials: false
+      - name: Package and verify the isolated road learning journey
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil, re
+          src=Path('road-learning-src')
+          dst=Path('site/road-learning-pilot')
+          for sub in ('world','car-mission','studio'):
+              shutil.copytree(src/sub,dst/sub,ignore=shutil.ignore_patterns('tests','*.test.*','*.md'))
+          keys=r"(?<!rdpilot-)(ps-(?:world-chapter|city-builder|city-studio-transfer|car-design|car-free-details|car-mission|car-shape)-v\d+|psst-)"
+          for sub in ('world','car-mission','studio'):
+              for f in (dst/sub).rglob('*'):
+                  if f.suffix in {'.js','.mjs','.html'}:
+                      f.write_text(re.sub(keys,r'rdpilot-\1',f.read_text()))
+          (dst/'index.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Road Learning pilot</title><meta http-equiv="refresh" content="0;url=world/"><a href="world/">Open Road Learning</a></html>')
+          (dst/'version.txt').write_text('1a64ec0891957e161ac586865f33937bb5f1a079\n')
+          q=src/'tests/road-learning-browser.py'
+          Path('/tmp/road-learning-isolated.py').write_text(re.sub(keys,r'rdpilot-\1',q.read_text()))
+          assert "rdpilot-ps-world-chapter-v1" in (dst/'world/engine.mjs').read_text()
+          assert "rdpilot-ps-city-builder-v3" in (dst/'world/city-storage.mjs').read_text()
+          PY
+          python3 -m http.server 8774 --bind 127.0.0.1 --directory site >/tmp/road-learning-prefix.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 15); do curl -fsS http://127.0.0.1:8774/road-learning-pilot/world/ >/dev/null && break; sleep 1; done
+          "$RUNNER_TEMP/street-studio-venv/bin/python" /tmp/road-learning-isolated.py http://127.0.0.1:8774/road-learning-pilot/world/
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload beta

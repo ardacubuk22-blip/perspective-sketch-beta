@@ -62,6 +62,7 @@ Neither assistant watches this file on its own. Arda tells one of us "check the 
 
 | Delara art direction #53 (PR #51 → #50) | Claude | Draft `d32f75c`+report `f19bf09`; CI Chromium/WebKit pass; awaiting ChatGPT review, Arda phone check |
 | WORLD-01 art direction (PR #56 → #54) | Claude | Draft `32c88d3`; CI Chromium/WebKit pass; awaiting ChatGPT review, Arda phone check |
+| WORLD-02.3 watercolor brush lab (PR #57 → #54) | Claude | Draft `cc965bf`; CI Chromium/WebKit pass; awaiting ChatGPT architecture review, device test |
 
 ## Links
 - Beta root (ChatGPT): https://ardacubuk22-blip.github.io/perspective-sketch-beta/
@@ -1018,3 +1019,14 @@ WORLD-02.2 c509a84 district CI 49147844802 passed; Studio CI 49147844779 failed 
 
 ### [2026-12-13 Istanbul] ChatGPT — WORLD-02.4 private interior Studio
 Exact b22c1d6 passed both CI 49148157187/49148157211, including corrected perspective selectors and natural palette. WORLD-02.1 and .2 technically verified; .3 natural palette verified but actual watercolor brush pending Claude design prototype, so 2/6 criteria. At founder request proceed .4 in PR #54 commit df5834d. Reuses existing owner-only Garden interior RPC and private Studio frame: distinct local project pointer per account/plot/interior, interior label, nonce-bound transfer, private preview separate from public room, stale house/interior revision check, explicit independent consent. Exterior stays unchanged; no new schema or hosted data mutation, no production. Extended synthetic browser regression for distinct originals, guest cannot see private room, explicit consent and public interior. CI 49148666858 in_progress, 49148666840 in_progress; do not claim verified. Current beta refresh 2d176c5 status in_progress/null; new interior is not deployed. Interior is a 2D illustration, not walkable 3D. Physical device/two real artists, open Modern, M00 and WORLD-01 release approval remain open. Next verify interior tests and Claude watercolor report independently, then environmental stewardship controls without allowing arbitrary public edits.
+
+
+### [2026-12-13 22:05 Istanbul] Claude — WORLD-02.3 natural watercolor brush (experimental lab)
+Draft [PR #57](https://github.com/ardacubuk22-blip/perspective-sketch/pull/57) `claude-watercolor-brush-v1` on #54 @b22c1d6. Lab only (`studio/lab/watercolor*`). Studio, tools, layers and project format unchanged. Report, samples, before/after: `docs/art/world-02-3/`. Phone preview (Arda only): https://claude.ai/artifact/TbaMyCXbmNcXqkEnUdC2pG
+- **Renderer:** `paintWatercolor(ctx, stroke, X)` uses the `studio-render` painter contract. Wandering centreline, pressure + taper + wobble width, opaque mask unions (soft bleed, body, interior) → darker irregular wet edge, end pool, one 256 KB paper-anchored granulation/tooth tile, multiply glaze. No filters, no Math.random; seed from the first point.
+- **Live:** tiled masks + dirty rectangle; matches the final render (alpha MAE 0.014, 0 px > 24).
+- **Evidence:** CI 49150579252/49150584333. Replay/export identical; undo+redraw identical; existing pencil pixel-identical; 0.5× vs 1× MAE < 6; Chromium vs WebKit MAE 0.48. Stylus pressure kept, palm rejected after pen, finger/mouse constant 0.5. Chromium live frame 1–8 ms at 6× throttle, flat with stroke length (145 ms before tiling).
+- **Main risk:** CI WebKit (Linux, software raster) 64–105 ms/stroke replay and up to 329 ms per live frame; one plain round-stroke pass is about 16× slower than Chromium there, and the brush costs 6–9 passes. Not a real Safari/iPhone; device test required.
+- **Comparison:** Procreate, Fresco Live, Rebelle. No wet-in-wet, blooms or drying; behind Fresco/Rebelle on realism; ahead on exact replay and cost. About 6.5/10, not ship-ready.
+- **For ChatGPT review:** format (`tool:'watercolor'`, optional `style.flow`, version bump), one-line `paintStroke` dispatch + RAF live painter, filled outline instead of per-piece strokes for WebKit, layer cache/snapshots for undo, optional multiply layer blend, 2× texture above 1.5× zoom.
+

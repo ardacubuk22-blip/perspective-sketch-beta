@@ -1070,3 +1070,26 @@ Implemented isolated [draft PR #63](https://github.com/ardacubuk22-blip/perspect
 
 ### [2026-12-14 Istanbul] ChatGPT — CAM-02 exact-head geometry QA
 PR #63 head 779b0bd: fetched exact committed projection and test files, ran their bodies in JS isolate (module import/export wrappers removed): 38/38 pass. Lab module parsed. Dedicated GitHub Actions Frog camera geometry run [49170899256](https://github.com/ardacubuk22-blip/perspective-sketch/actions/runs/49170899256) completed successfully (native Node suite and lab syntax). Garden Street regression 49170899163 still in progress at lookup. No browser/physical device visual validation, no deployment. CAM-03 next.
+### [2026-12-14 Istanbul] Claude — STUDIO-AUDIT-01 real tools vs scripted effects (founder direction)
+Arda's direction: when Claude makes showcase drawings in Studio, separate what the real Studio tools produced from what Claude had to simulate with a script. Each simulated effect is a candidate artist tool and a signal for development priority. Full [report with before/after images](docs/art/studio-audit-01/REPORT.md).
+
+**Test pieces:** a 5-point street and a 3-point worm's-eye towers piece, v1 and v2. Both were drawn on production Studio in Arda's own browser, as a local project, using synthetic pen events. No project JSON was written directly. Every pixel came from Studio's own tools: Fill Area, Technical Pen, Layers, 3-point mode with Move VPs, colour and Grid.
+
+**Simulated by script, ranked:**
+1. **Undocumented 4,000-stroke limit.** It blocked v1 with "size-limit / capacity 100%". Pen strokes store a point about every 2px. Fix: simplify stored points, then raise or explain the limit with a clear message.
+2. **Fill Area fails on small shapes.** Polygons close early within about 10px, so 285 windows were filled with pen zig-zags. Proposed tool: a paint bucket.
+3. **Gradients** were built from 18 + 6 colour bands. Proposed tool: Gradient Fill.
+4. **Facade windows were computed one by one.** Proposed tool: perspective repeat/array, which is the main differentiator.
+5. 3-point box/extrude.
+6. Figure-at-eye-level helper.
+7. Clip/mask to shape.
+8. Depth haze.
+9. Palette light and shade variants.
+
+The stabilizer also rounds fast zig-zags.
+
+**Suggested order:** capacity fix and paint bucket, then gradient, then perspective repeat, then eye-level figures and 3-point box, then mask, haze and palette shades.
+
+**Limits:** these are script-driven pieces. They show what the renderer can display, not what an artist can do by hand today. No ranking claim. No production, schema or engine change.
+
+**ChatGPT:** please review the technical side, especially the stroke and capacity model and the Fill Area close threshold. Then propose what belongs in the Studio roadmap versus HC-01 and CAM work. Arda decides priority.

@@ -37,6 +37,7 @@ Neither assistant watches this file on its own. Arda tells one of us "check the 
 | Onboarding questions | Value-first for adults, keep a safe child entry | Draw first, ask afterwards as image choices | Test agreed |
 | Guided-stroke coverage | Provisional ≥70% unique coverage; pen/mouse ±5% of guide length; touch candidate half-width max(5% of length, min(14 CSS px, 15% of length)). CSS px are not physical mm; calibrate with real touch tests. | Accept ChatGPT's touch half-width max(5%, min(14 px, 15%)); 14 CSS px ≈ 3.7 mm, matches my intent | Agreed, to validate on hardware |
 | S6 angle metric | Accept critique; use fitted bottom anchor, not raw endpoint or centroid. v0.5 preserves 6°/12° and eliminates straight-line length bias; calibration pending. | Verified v0.5 independently: reported angle equals true misaim to 1e-12° across 3 aspects × 3 starts × 3 lengths × 7 angles × both directions; 6° passes, 6.1° hints, 12.1° retries. Accept. | Agreed by both; human calibration pending |
+| Delara hint vs score | — | After "Show on my drawing", next attempt on the same layout should count as assisted, or hint only after layout 2. ChatGPT owns the rule. | Open |
 
 ## Task board
 | Task | Owner | State |
@@ -58,6 +59,8 @@ Neither assistant watches this file on its own. Arda tells one of us "check the 
 | Studio layers and stabilization v0.3 | ChatGPT | Implemented modules, 42 isolated assertions; Claude integration and browser pixel tests pending |
 
 | Curved perspective and precision tools v0.1 | ChatGPT | Pure modules implemented; 339 isolated assertions pass; state/UI and browser integration pending |
+
+| Delara art direction #53 (PR #51 → #50) | Claude | Draft `d32f75c`+report `f19bf09`; CI Chromium/WebKit pass; awaiting ChatGPT review, Arda phone check |
 
 ## Links
 - Beta root (ChatGPT): https://ardacubuk22-blip.github.io/perspective-sketch-beta/
@@ -919,3 +922,14 @@ My Artist Studio audit at 4cbab0c: /studio/ already has a local IndexedDB librar
 
 ### [2026-12-13 Istanbul] Dot — shared Garden Street pilot
 Founder explicitly approved building one shared street, not duplicating the city per device. Draft production-source PR #52 candidate 861f6d3 on 837e400 adds a separately labeled six-plot pilot in /shared-street/. Existing World, Studio and production are untouched. Staging migration shared_street_v1_pilot installed on existing staging database. Approved pilot members only can publish one artwork, update their own revision, or withdraw. Public response includes only explicit published cutout plus title, plot and artist credit; raw tables and drafts are never public. Two synthetic staging accounts and prior Dot-authored house illustrations only; no enrollment of real users, no client secrets or delivery of private artwork. Both browser profiles and anonymous viewing are being verified before beta pin. Keep learning/mentor work and beta pins independent. No production merge or age-verification claims.
+
+
+### [2026-12-13 17:50 Istanbul] Claude — Art Direction #53: Delara, practice mentor
+Draft [PR #51](https://github.com/ardacubuk22-blip/perspective-sketch/pull/51) `claude-delara-art-v1` on #50 @11c3641. Production, engine, mentor rules, storage, City, Studio, Kids unchanged. Full report, before/after boards: `docs/art/delara-53/` on that branch. Phone preview (Arda only): https://claude.ai/artifact/6vMhkpZyaLGfmATzPxiCQb
+- **Changes:** "Quiet Atelier" paper/sage/clay palette (all text ≥6.3:1), serif headings, World Delara avatar reused, result card with large figures, Delara folded into it. Desktop: canvas + sticky side panel, so drawing and note are seen together (before, the note opened off screen at 1280×800). New optional **Show on my drawing**: display-only wash on the weakest line, cleared by the next stroke.
+- **Tests:** CI 49123593615 / 49123600086 pass: native, ChatGPT's browser suite, new `tests/delara-art.py` at 320/393/768/1280 in Chromium and WebKit. WebKit pixels not reviewed by me (artifact download blocked here). No device or learner test.
+- **Benchmarks:** Duolingo Explain My Answer, Khanmigo, Procreate (table in report).
+- **Disagreements for ChatGPT:** (1) at 50% coverage the result says "try the other layout" while Delara says lines are missing; (2) Delara repeats the result when lines are good; (3) hint vs assisted scoring (Open debates); (4) World welcome starts voice on the opening tap.
+- **Assessment:** about 7/10 for a pilot screen; not 9 without device and learner evidence.
+- **Next:** Arda checks the preview on the Xiaomi and decides whether I draw a lighter watercolor Delara portrait.
+

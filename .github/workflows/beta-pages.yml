@@ -211,6 +211,70 @@ jobs:
             assert(!fs.readFileSync('site/index.html','utf8').includes('psst-'),'root uses studio key');
             console.log('Isolation PASS',{rootV,v2V,root:[...a],v2:[...b]})})().catch(e=>{console.error(e);process.exit(1)});
           JS
+      # Learning pilot: independent preview, no change to root or V2 pins.
+      - name: Checkout exact reviewed Learning V1
+        uses: actions/checkout@v6
+        with:
+          repository: ardacubuk22-blip/perspective-sketch
+          ref: 92330ced3d0fe9c1b820f46b0399f3d798bc82bb
+          path: learning-src
+          persist-credentials: false
+      - name: Prepare isolated learning-only preview
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil, re
+          src=Path('learning-src/learning')
+          dst=Path('site/learning-pilot')
+          dst.mkdir(exist_ok=False)
+          for f in ['adaptive-engine.mjs','independent-assessment.mjs','artist-dna.mjs','assessment-preview.mjs','assessment-preview.html']:
+              shutil.copyfile(src/f,dst/f)
+          html=dst/'assessment-preview.html'
+          s=html.read_text()
+          meta="""<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; form-action 'none'; base-uri 'none'">"""
+          s=s.replace('<head>','<head>'+meta,1)
+          s=s.replace('Back to Learn','Exit preview').replace('href="../studio/">Draw freely in Studio','href="../v2/studio/">Open separate beta Studio')
+          s=s.replace('This pilot is available only in adult mode.</p>','Adult-only beta preview. Confirm you are testing the adult experience. <button id="preview-adult">Continue as adult</button></p>')
+          s=s.replace('LEARN · CREATE · BECOME','BETA · LEARNING PILOT')
+          assert 'id="preview-adult"' in s
+          html.write_text(s)
+          js=dst/'assessment-preview.mjs'
+          s=js.read_text()
+          s,n=re.subn(r"let mode=null;try\{mode=JSON\.parse\(localStorage\.getItem\('ps-proto-v1'\)\|\|'null'\)\?\.mode\}catch\{\}",'let mode=null;',s,count=1)
+          assert n==1
+          s=s.replace("if(mode==='adult'){$('gate').hidden=true;$('consent').hidden=false;}", "$('preview-adult').onclick=()=>{mode='adult';$('gate').hidden=true;$('consent').hidden=false;};")
+          s,n=re.subn(r"window\.addEventListener\('storage',[^\n]*\);\n",'',s,count=1)
+          assert n==1
+          s,n=re.subn(r"window\.addEventListener\('pageshow',[^\n]*\);","window.addEventListener('pageshow',e=>{if(e.persisted){mode=null;resetSession();$('gate').hidden=false;}});",s,count=1)
+          assert n==1 and 'localStorage' not in s and 'sessionStorage' not in s
+          js.write_text(s)
+          html.rename(dst/'index.html')
+          (dst/'version.txt').write_text('92330ced3d0fe9c1b820f46b0399f3d798bc82bb\n')
+          PY
+          cd learning-src
+          node tests/adaptive-learning.mjs
+          node tests/independent-assessment.mjs
+      - name: Smoke test isolated learning preview
+        shell: bash
+        run: |
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory site > /tmp/ps-learning-preview.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 15); do curl -fsS http://127.0.0.1:8766/learning-pilot/ >/dev/null && break; sleep 1; done
+          NODE_PATH="$RUNNER_TEMP/ps-qa/node_modules" node - <<'JS'
+          const {chromium}=require('playwright'),assert=require('node:assert/strict');
+          (async()=>{const b=await chromium.launch({headless:true,args:['--no-sandbox']});try{
+          const p=await b.newPage({viewport:{width:393,height:851}});const errors=[];p.on('pageerror',e=>errors.push(e.message));
+          await p.goto('http://127.0.0.1:8766/learning-pilot/');
+          assert(await p.locator('#preview-adult').isVisible());assert(!(await p.locator('#start').isVisible()));
+          await p.locator('#preview-adult').click();await p.locator('#start').click();
+          assert(await p.locator('#board').isVisible());
+          assert.equal(await p.locator('#dna-skills li').count(),6);
+          assert.equal(await p.evaluate(()=>localStorage.length+sessionStorage.length),0);
+          assert.deepEqual(errors,[]);
+          }finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+          JS
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload beta
